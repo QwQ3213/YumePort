@@ -10,6 +10,10 @@
 - Use `feat` for features and `fix` for bug fixes. For other work use `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `style`, or `revert`. Mark breaking changes as `type(scope)!: summary` and describe the impact in the PR body.
 - Keep each PR focused on one outcome. Describe what changed, why, and how it was verified. Link the relevant issue when one exists. Mention any unverified behavior that affects review. See [GitHub’s guide to helping others review your changes](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/getting-started/helping-others-review-your-changes).
 
+## Project structure
+
+Read the [project structure guide](docs/project-structure.md) before adding or moving app code, runtime integration, resources, or tests. Create the planned directories as the corresponding code is added.
+
 ## Development skills
 
 Project skills live in `Skills/`. Start with the [Skills index](Skills/README.md), then read the `SKILL.md` for the workflow that applies to the task. Add new skills to the index when you create them.
