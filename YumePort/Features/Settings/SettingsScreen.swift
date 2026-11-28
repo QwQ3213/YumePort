@@ -1,0 +1,144 @@
+import AppKit
+import SwiftUI
+
+struct SettingsScreen: View {
+    @Binding var language: AppLanguage
+    @Binding var appearance: AppAppearance
+    let library: GameLibrary
+    @State private var errorMessage: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 17) {
+            Text("Settings")
+                .font(.system(size: 24, weight: .semibold))
+                .accessibilityAddTraits(.isHeader)
+
+            panel("General", icon: "globe") {
+                Grid(alignment: .leading, horizontalSpacing: 18, verticalSpacing: 10) {
+                    GridRow {
+                        Text("Application Language")
+                        languageRow
+                    }
+                    GridRow {
+                        Text("Appearance")
+                        appearanceRow
+                    }
+                }
+            }
+
+            panel("KRKR Runtime", icon: "gamecontroller") {
+                LabeledContent("Engine") {
+                    if let runtime = library.runtimeURL {
+                        if runtime == library.builtInRuntimeURL {
+                            Label("Built-in KiriKiri SDL3", systemImage: "checkmark.circle")
+                                .accessibilityIdentifier("built-in-runtime")
+                        } else {
+                            Text(runtime.path)
+                                .lineLimit(2)
+                                .truncationMode(.middle)
+                                .textSelection(.enabled)
+                                .help(runtime.path)
+                                .accessibilityIdentifier("runtime-executable")
+                        }
+                    } else {
+                        Text("No KRKR Runtime Selected")
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                HStack {
+                    Button {
+                        RuntimeSelectionPanel.select(for: library) { result in
+                            if case .failure(let error) = result { errorMessage = error.localizedDescription }
+                        }
+                    } label: {
+                        Label("Choose Custom Runtime", systemImage: "folder")
+                    }
+                    .nativeAction()
+                    .accessibilityIdentifier("choose-runtime")
+
+                    if library.builtInRuntimeURL != nil, library.document.runtimePath != nil {
+                        Button {
+                            do {
+                                try library.useBuiltInRuntime()
+                            } catch {
+                                errorMessage = error.localizedDescription
+                            }
+                        } label: { Label("Use Built-In Runtime", systemImage: "arrow.uturn.backward") }
+                        .nativeAction()
+                        .accessibilityIdentifier("use-built-in-runtime")
+                    }
+
+                    if library.lastRuntimeLog != nil {
+                        Button {
+                            if let url = library.lastRuntimeLog { NSWorkspace.shared.activateFileViewerSelecting([url]) }
+                        } label: { Label("Show Runtime Log", systemImage: "doc.text") }
+                        .nativeAction()
+                    }
+                }
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(25)
+        .frame(width: 570)
+        .background(alignment: .topTrailing) {
+            RadialGradient(colors: [YumePalette.ambient.opacity(0.70), YumePalette.window.opacity(0.32)],
+                           center: .topTrailing, startRadius: 5, endRadius: 500)
+        }
+        .modifier(SettingsWindowMaterial())
+        .onExitCommand { errorMessage = nil }
+        .glassModal(isPresented: errorMessage != nil) {
+            GlassMessageDialog(message: errorMessage ?? "") { errorMessage = nil }
+        }
+    }
+
+    private var languageRow: some View {
+        Picker("Application Language", selection: $language) {
+            ForEach(AppLanguage.allCases) { option in
+                Label(option.nativeName, systemImage: "globe").tag(option)
+            }
+        }
+        .pickerStyle(.menu)
+        .labelsHidden()
+        .accessibilityIdentifier("application-language")
+    }
+
+    private var appearanceRow: some View {
+        Picker("Appearance", selection: $appearance) {
+            ForEach(AppAppearance.allCases) { option in
+                Label(option.title, systemImage: option.icon).tag(option)
+            }
+        }
+        .pickerStyle(.menu)
+        .labelsHidden()
+        .accessibilityIdentifier("application-appearance")
+    }
+
+    private func panel<Content: View>(
+        _ title: LocalizedStringKey, icon: String, @ViewBuilder content: () -> Content
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label(title, systemImage: icon)
+                .font(.headline)
+                .foregroundStyle(YumePalette.paper)
+            content()
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(16)
+        .glassSurface(.rect(cornerRadius: 18), style: YumePalette.panelGlass)
+    }
+}
+
+private struct SettingsWindowMaterial: ViewModifier {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
+    func body(content: Content) -> some View {
+        if reduceTransparency {
+            content.background(YumePalette.window)
+        } else if #available(macOS 15.0, *) {
+            content.containerBackground(.regularMaterial, for: .window)
+        } else {
+            content.background(.regularMaterial)
+        }
+    }
+}

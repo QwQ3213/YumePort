@@ -1,0 +1,32 @@
+KiriKiri SDL3 is distributed as a separate helper application.
+
+Engine source
+https://github.com/krkrsdl3/krkrsdl3/tree/78ed4992f43543bf19272117db7889d0bd2dc307
+
+Build system, fallback font, and dependency patches
+https://github.com/krkrsdl3/krkrsdl3_build/tree/23be2f0b20810824744dbf3ec8f2f1859b52e33f
+
+Dependency recipes and source versions
+https://github.com/microsoft/vcpkg/tree/8e8dfb4ba483886936ded5ca201b500b8d8b0096
+
+FFmpeg 7.1.2 source
+https://github.com/FFmpeg/FFmpeg/tree/n7.1.2
+
+The YumePort repository includes Vendor/KiriKiri/rebuild-runtime.sh to rebuild
+the helper against these sources, including the FFmpeg overlay patches.
+https://github.com/QwQ3213/YumePort
+YumePort's bundle-resources-first.patch is applied to the engine so it reads
+its packaged macOS resources before trying the standalone directory layout.
+YumePort's cover-capture.patch lets the helper save the latest usable game
+frame on exit when the launcher requests a cover.
+
+Droid Sans Fallback
+Digitized data copyright Google Corporation 2006.
+The font is distributed under the Apache License, Version 2.0.
+
+VelocityTracker
+Copyright (C) 2012 The Android Open Source Project.
+The engine includes a modified VelocityTracker under the Apache License, Version 2.0.
+
+SQLite 3.7.14.1
+The engine source contains the SQLite amalgamation, released to the public domain.

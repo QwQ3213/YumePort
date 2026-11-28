@@ -4,7 +4,7 @@ YumePort 是 macOS 的 Galgame（視覺小說）啟動器，第一版以吉里�
 
 [简体中文](../README.md) · **繁體中文** · [English](README.en.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-> 截圖來自開發版本。目前 GitHub 的 `main` 提供專案文件，App 原始碼與安裝檔尚未發佈。下方的建置與匯入說明適用於包含 Xcode 專案的版本。
+> 截圖來自開發版本。正式安裝檔發佈後，可在 GitHub Releases 下載。
 
 ![YumePort 繁體中文介面的精選遊戲庫](screenshots/zh-Hant/featured.jpg)
 
@@ -40,6 +40,7 @@ open YumePort.xcodeproj
 ## 開發
 
 - [專案目錄](../docs/project-structure.md)
+- [內建執行環境的來源與重建說明](../Vendor/KiriKiri/README.md)
 - [回報問題](https://github.com/QwQ3213/YumePort/issues)
 
 在已登入 macOS 桌面的環境中執行下列指令，可測試內建引擎能否啟動和結束範例遊戲。測試涵蓋獨立指令碼與 XP3 兩種形式。

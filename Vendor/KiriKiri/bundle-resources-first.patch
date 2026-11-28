@@ -1,0 +1,66 @@
+--- a/environ/apple/apple_core.mm
++++ b/environ/apple/apple_core.mm
+@@ -13,9 +13,31 @@
+ //---------------------------------------------------------------------------
+ tTVPMemoryStream* GetResourceStream(const ttstr& filename)
+ {
++    @autoreleasepool
++    {
++        NSString* resRoot = [[NSBundle mainBundle] resourcePath];
++        if (resRoot)
++        {
++            std::string fn = filename.AsStdString();
++            NSString* name = [NSString stringWithUTF8String:fn.c_str()];
++            NSString* path = [resRoot stringByAppendingPathComponent:name];
++            NSData* data = [NSData dataWithContentsOfFile:path];
++            if (!data)
++            {
++                path = [[resRoot stringByAppendingPathComponent:@"Res"] stringByAppendingPathComponent:name];
++                data = [NSData dataWithContentsOfFile:path];
++            }
++            if (data)
++            {
++                tTVPMemoryStream* ret = new tTVPMemoryStream(nullptr, (tjs_uint)data.length);
++                memcpy(ret->GetInternalBuffer(), data.bytes, data.length);
++                return ret;
++            }
++        }
++    }
++
+ #if defined(_KRKRSDL3_MACOS)
+-    // macOS CLI build keeps Res beside the executable, matching Linux/Windows.
+-    // App bundle builds may place resources under Contents/Resources.
++    // A standalone CLI build can keep Res beside the executable.
+     ttstr exeResourceBase = TVPNormalizeStorageName(TVPNativeExeDir) + TJS_N("Res/");
+     try
+     {
+@@ -30,28 +52,7 @@
+     }
+ #endif
+ 
+-    @autoreleasepool
+-    {
+-        NSString* resRoot = [[NSBundle mainBundle] resourcePath];
+-        if (!resRoot)
+-            return nullptr;
+-
+-        std::string fn = filename.AsStdString();
+-        NSString* name = [NSString stringWithUTF8String:fn.c_str()];
+-        NSString* path = [resRoot stringByAppendingPathComponent:name];
+-        NSData* data = [NSData dataWithContentsOfFile:path];
+-        if (!data)
+-        {
+-            path = [[resRoot stringByAppendingPathComponent:@"Res"] stringByAppendingPathComponent:name];
+-            data = [NSData dataWithContentsOfFile:path];
+-        }
+-        if (!data)
+-            return nullptr;
+-
+-        tTVPMemoryStream* ret = new tTVPMemoryStream(nullptr, (tjs_uint)data.length);
+-        memcpy(ret->GetInternalBuffer(), data.bytes, data.length);
+-        return ret;
+-    }
++    return nullptr;
+ }
+ //---------------------------------------------------------------------------
+ void TVPInvokeMenu(int x, int y, void* _menu)

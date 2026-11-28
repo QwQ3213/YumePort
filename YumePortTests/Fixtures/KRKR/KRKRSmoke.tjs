@@ -1,0 +1,26 @@
+﻿var mainWindow = new Window();
+mainWindow.caption = "YumePort KRKR Smoke Test";
+mainWindow.setInnerSize(640, 360);
+var title = new Layer(mainWindow, null);
+title.setSize(640, 360);
+title.fillRect(0, 0, 640, 360, 0xff202c3e);
+title.font.height = 30;
+title.drawText(48, 132, "YumePort KRKR Smoke Test", 0xfff0e5d3);
+title.visible = true;
+mainWindow.visible = true;
+Debug.message("YUMEPORT_SMOKE_READY");
+
+class SmokeTimer extends Timer {
+    function SmokeTimer() {
+        super.Timer(this);
+        interval = 3000;
+        enabled = true;
+    }
+
+    function onTimer() {
+        enabled = false;
+        Debug.message("YUMEPORT_SMOKE_EXIT");
+        System.terminate(0);
+    }
+}
+var smokeTimer = new SmokeTimer();

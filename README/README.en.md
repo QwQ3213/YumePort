@@ -4,7 +4,7 @@ YumePort is a macOS launcher for Galgames (visual novels). The first version foc
 
 [简体中文](../README.md) · [繁體中文](README.zh-Hant.md) · **English** · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-> The screenshots show a development build. GitHub’s `main` currently contains the project documentation. The app source and installer are pending publication. The build and import steps below apply to versions that include the Xcode project.
+> The screenshots show a development build. Packaged releases will be available on GitHub Releases.
 
 ![YumePort's featured game library in English](screenshots/en/featured.jpg)
 
@@ -40,6 +40,7 @@ In Xcode, select **YumePort → My Mac** and press **⌘R**. See [GitHub Release
 ## Development
 
 - [Project structure](../docs/project-structure.md)
+- [Bundled runtime sources and rebuilding instructions](../Vendor/KiriKiri/README.md)
 - [Report an issue](https://github.com/QwQ3213/YumePort/issues)
 
 Run the following in a logged-in macOS desktop session to check that the bundled runtime can launch and exit a sample game in both loose-script and XP3 forms.

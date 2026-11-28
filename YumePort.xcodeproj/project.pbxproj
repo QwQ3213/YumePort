@@ -1,0 +1,343 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		A00100000000000000000011 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A00100000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A00100000000000000000002;
+			remoteInfo = YumePort;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A00100000000000000000007 /* YumePort.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YumePort.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00100000000000000000008 /* YumePortTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = YumePortTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A0010000000000000000001B /* KiriKiriRuntime.app */ = {isa = PBXFileReference; lastKnownFileType = wrapper.application; name = KiriKiriRuntime.app; path = Vendor/KiriKiri/KiriKiriRuntime.app; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		A00100000000000000000005 /* YumePort */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = YumePort;
+			sourceTree = "<group>";
+		};
+		A00100000000000000000006 /* YumePortTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = YumePortTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A0010000000000000000000A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A0010000000000000000000D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A00100000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				A00100000000000000000005 /* YumePort */,
+				A00100000000000000000006 /* YumePortTests */,
+				A0010000000000000000001B /* KiriKiriRuntime.app */,
+				A00100000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A00100000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A00100000000000000000007 /* YumePort.app */,
+				A00100000000000000000008 /* YumePortTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A00100000000000000000002 /* YumePort */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00100000000000000000017 /* Build configuration list for PBXNativeTarget "YumePort" */;
+			buildPhases = (
+				A00100000000000000000009 /* Sources */,
+				A0010000000000000000000A /* Frameworks */,
+				A0010000000000000000000B /* Resources */,
+				A0010000000000000000001D /* Embed KRKR Runtime */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A00100000000000000000005 /* YumePort */,
+			);
+			name = YumePort;
+			productName = YumePort;
+			productReference = A00100000000000000000007 /* YumePort.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A0010000000000000000000F /* YumePortTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00100000000000000000018 /* Build configuration list for PBXNativeTarget "YumePortTests" */;
+			buildPhases = (
+				A0010000000000000000000C /* Sources */,
+				A0010000000000000000000D /* Frameworks */,
+				A0010000000000000000000E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A00100000000000000000010 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A00100000000000000000006 /* YumePortTests */,
+			);
+			name = YumePortTests;
+			productName = YumePortTests;
+			productReference = A00100000000000000000008 /* YumePortTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00100000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A00100000000000000000002 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					A0010000000000000000000F = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = A00100000000000000000002;
+					};
+				};
+			};
+			buildConfigurationList = A00100000000000000000016 /* Build configuration list for PBXProject "YumePort" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+				"zh-Hant",
+				ja,
+				ru,
+			);
+			mainGroup = A00100000000000000000003;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A00100000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A00100000000000000000002 /* YumePort */,
+				A0010000000000000000000F /* YumePortTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A0010000000000000000000B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A0010000000000000000000E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		A0010000000000000000001D /* Embed KRKR Runtime */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = (
+				"$(SRCROOT)/Vendor/KiriKiri/KiriKiriRuntime.app",
+				"$(SRCROOT)/Vendor/KiriKiri/KiriKiriRuntime.app/Contents/Info.plist",
+				"$(SRCROOT)/Vendor/KiriKiri/KiriKiriRuntime.app/Contents/MacOS/krkrsdl3",
+				"$(SRCROOT)/Vendor/KiriKiri/KiriKiriRuntime.app/Contents/Resources",
+				"$(SRCROOT)/Vendor/KiriKiri/embed-runtime.sh",
+			);
+			name = "Embed KRKR Runtime";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Helpers/KiriKiriRuntime.app",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/bin/sh \"$SRCROOT/Vendor/KiriKiri/embed-runtime.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A00100000000000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A0010000000000000000000C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A00100000000000000000010 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A00100000000000000000002 /* YumePort */;
+			targetProxy = A00100000000000000000011 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A00100000000000000000012 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "-";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A00100000000000000000013 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "-";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		A00100000000000000000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.qwq3213.yumeport;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		A00100000000000000000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.qwq3213.yumeport;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		A00100000000000000000019 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.qwq3213.yumeport.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/YumePort.app/Contents/MacOS/YumePort";
+			};
+			name = Debug;
+		};
+		A0010000000000000000001A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.qwq3213.yumeport.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/YumePort.app/Contents/MacOS/YumePort";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A00100000000000000000016 /* Build configuration list for PBXProject "YumePort" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00100000000000000000012 /* Debug */,
+				A00100000000000000000013 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00100000000000000000017 /* Build configuration list for PBXNativeTarget "YumePort" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00100000000000000000014 /* Debug */,
+				A00100000000000000000015 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00100000000000000000018 /* Build configuration list for PBXNativeTarget "YumePortTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00100000000000000000019 /* Debug */,
+				A0010000000000000000001A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A00100000000000000000001 /* Project object */;
+}
