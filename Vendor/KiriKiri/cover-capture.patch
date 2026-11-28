@@ -1,0 +1,94 @@
+--- a/environ/sdl3/sdl3_autotest.cpp
++++ b/environ/sdl3/sdl3_autotest.cpp
+@@ -4,6 +4,7 @@
+ #include "tjsCommHead.h"
+ 
+ #include <SDL3/SDL_keyboard.h>
++#include <SDL3/SDL_timer.h>
+ 
+ #include <algorithm>
+ #include <cctype>
+@@ -40,6 +41,31 @@
+ tjs_int g_framePitch = 0;
+ tjs_uint64 g_frameCount = 0;
+ bool g_captureArmed = false;
++bool g_coverDump = false;
++Uint64 g_nextCoverCapture = 0;
++
++bool IsUsableCover(const uint8_t* rgba, int width, int height, int pitch)
++{
++    int darkest = 255;
++    int brightest = 0;
++    int litSamples = 0;
++    for (int row = 0; row < 12; ++row)
++    {
++        for (int column = 0; column < 16; ++column)
++        {
++            int y = (2 * row + 1) * height / 24;
++            int x = (2 * column + 1) * width / 32;
++            const uint8_t* pixel = rgba + static_cast<size_t>(y) * pitch + x * 4;
++            int light = (pixel[0] * 299 + pixel[1] * 587 + pixel[2] * 114) / 1000;
++            darkest = std::min(darkest, light);
++            brightest = std::max(brightest, light);
++            if (light >= 30)
++                ++litSamples;
++        }
++    }
++    // Reject uniform frames and nearly black fades without discarding dark scenes.
++    return litSamples >= 20 && brightest - darkest >= 24;
++}
+ 
+ bool TVPGetCommandLineNumber(const tjs_char* name, tjs_int64& value)
+ {
+@@ -106,6 +132,9 @@
+         g_lastError = "frame readback returned no pixels";
+         return;
+     }
++
++    if (g_coverDump && !IsUsableCover(rgba, width, height, pitch))
++        return;
+ 
+     g_frameWidth = width;
+     g_frameHeight = height;
+@@ -119,8 +148,8 @@
+     for (size_t i = 3; i < g_frame.size(); i += 4)
+         g_frame[i] = 0xff;
+     g_lastError.clear();
+-    // -dump 要的是"最后一帧"：画面不变时不会送显，所以持续预约，保证缓存始终最新
+-    if (!g_dumpPath.empty())
++    // Keep capturing for the upstream test dump. Cover capture uses its own interval.
++    if (!g_dumpPath.empty() && !g_coverDump)
+         g_captureArmed = true;
+ }
+ } // namespace
+@@ -135,9 +164,10 @@
+     tjs_int64 frames = 0;
+     if (TVPGetCommandLineNumber(TJS_N("-frames"), frames) && frames > 0)
+         g_frameBudget = static_cast<tjs_uint64>(frames);
+-    TVPGetCommandLineString(TJS_N("-dump"), g_dumpPath);
++    if (!TVPGetCommandLineString(TJS_N("-dump"), g_dumpPath))
++        g_coverDump = TVPGetCommandLineString(TJS_N("-coverdump"), g_dumpPath);
+     TVPGetCommandLineString(TJS_N("-at_harness"), g_harness);
+-    g_captureArmed = !g_dumpPath.empty();
++    g_captureArmed = !g_dumpPath.empty() && !g_coverDump;
+     g_active = g_offscreen || g_silent || g_frameBudget != 0 || !g_dumpPath.empty() ||
+                !g_harness.empty();
+ }
+@@ -182,7 +212,16 @@
+ void TVPAutoTestCaptureTexture(void* texture, int width, int height)
+ {
+     // 只在按需抓取时回读整帧：每帧都回读会把离屏跑拖慢一个数量级
+-    if (!g_captureArmed || !texture)
++    if (!texture)
++        return;
++    if (g_coverDump)
++    {
++        const Uint64 now = SDL_GetTicks();
++        if (now < g_nextCoverCapture)
++            return;
++        g_nextCoverCapture = now + (g_frame.empty() ? 150 : 1000);
++    }
++    else if (!g_captureArmed)
+         return;
+     iTVPRenderBackend* backend = TVPGetRenderBackend();
+     int pitch = 0;

@@ -4,7 +4,7 @@ YumePort は、macOS 向けのギャルゲーム（Galgame）やビジュアル�
 
 [简体中文](../README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · **日本語** · [Русский](README.ru.md)
 
-> スクリーンショットは開発版のものです。現在 GitHub の `main` にはプロジェクトのドキュメントがあり、アプリのソースコードとインストーラは公開準備中です。以下の手順は、Xcode プロジェクトを含むバージョンが対象です。
+> スクリーンショットは開発版のものです。インストーラは準備ができ次第、GitHub Releases で公開します。
 
 ![YumePort の日本語版ライブラリの特集表示](screenshots/ja/featured.jpg)
 
@@ -40,6 +40,7 @@ Xcode で **YumePort → My Mac** を選択し、**⌘R** を押して実行し�
 ## 開発
 
 - [プロジェクト構成](../docs/project-structure.md)
+- [同梱ランタイムのソースと再ビルド手順](../Vendor/KiriKiri/README.md)
 - [問題を報告する](https://github.com/QwQ3213/YumePort/issues)
 
 macOS のデスクトップにログインした状態で以下を実行すると、同梱ランタイムでサンプルゲームを起動・終了できることを確認できます。展開済みスクリプトと XP3 の両方をテストします。
