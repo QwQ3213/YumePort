@@ -1,10 +1,12 @@
 # YumePort
 
+<img src="assets/yumeport-icon.png" width="96" height="96" alt="YumePort">
+
 YumePort 是 macOS 的 Galgame（視覺小說）啟動器，第一版以吉里吉里（KiriKiri／KRKR）遊戲為主。App 內建 KiriKiri SDL3，匯入遊戲後即可從遊戲庫啟動，無須另外安裝執行環境。
 
 [简体中文](../README.md) · **繁體中文** · [English](README.en.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-> 截圖來自開發版本。正式安裝檔發佈後，可在 GitHub Releases 下載。
+macOS 安裝檔可在 [GitHub Releases](https://github.com/QwQ3213/YumePort/releases) 下載。
 
 ![YumePort 繁體中文介面的精選遊戲庫](screenshots/zh-Hant/featured.jpg)
 
@@ -52,4 +54,7 @@ TEST_RUNNER_YUMEPORT_KRKR_TEST_RUNTIME=bundled \
 
 ## Star 趨勢
 
-[查看 YumePort 的 GitHub Star 趨勢](https://www.star-history.com/#QwQ3213/YumePort&type=date)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=QwQ3213/YumePort&amp;type=date&amp;theme=dark">
+  <img alt="YumePort 的 GitHub Star 趨勢" src="https://api.star-history.com/svg?repos=QwQ3213/YumePort&amp;type=date">
+</picture>

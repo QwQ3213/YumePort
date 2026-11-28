@@ -1,10 +1,12 @@
 # YumePort
 
+<img src="assets/yumeport-icon.png" width="96" height="96" alt="YumePort">
+
 YumePort is a macOS launcher for Galgames (visual novels). The first version focuses on KiriKiri (KRKR) games and includes KiriKiri SDL3, so you can import and launch games without installing a separate runtime.
 
 [简体中文](../README.md) · [繁體中文](README.zh-Hant.md) · **English** · [日本語](README.ja.md) · [Русский](README.ru.md)
 
-> The screenshots show a development build. Packaged releases will be available on GitHub Releases.
+Download the macOS disk image from [GitHub Releases](https://github.com/QwQ3213/YumePort/releases).
 
 ![YumePort's featured game library in English](screenshots/en/featured.jpg)
 
@@ -52,4 +54,7 @@ TEST_RUNNER_YUMEPORT_KRKR_TEST_RUNTIME=bundled \
 
 ## Star history
 
-[View YumePort's GitHub star history](https://www.star-history.com/#QwQ3213/YumePort&type=date)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=QwQ3213/YumePort&amp;type=date&amp;theme=dark">
+  <img alt="YumePort GitHub star history" src="https://api.star-history.com/svg?repos=QwQ3213/YumePort&amp;type=date">
+</picture>

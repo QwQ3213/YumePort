@@ -41,9 +41,7 @@ struct LibraryHeroBackdrop: View {
     }
 
     private func lightShelfTransition(_ artwork: some View, height: CGFloat) -> some View {
-        let height = max(1, height)
-        let fadeHeight = min(height * 0.44, max(captionHeight - 12, 148))
-        let start = 1 - fadeHeight / height
+        let start = Self.lightFadeStart(height: height, captionHeight: captionHeight)
 
         return ZStack {
             artwork
@@ -65,6 +63,11 @@ struct LibraryHeroBackdrop: View {
             edgeRamp(YumePalette.window, from: start, through: 0.42...1)
         }
         .clipped()
+    }
+
+    static func lightFadeStart(height: CGFloat, captionHeight: CGFloat) -> CGFloat {
+        let height = max(1, height)
+        return 1 - min(height * 0.44, max(captionHeight - 12, 148)) / height
     }
 
     private func edgeRamp(_ color: Color, from start: CGFloat, through interval: ClosedRange<CGFloat>) -> LinearGradient {

@@ -1,8 +1,8 @@
 {
   "fill" : {
     "linear-gradient" : [
-      "srgb:0.38900,0.46600,0.68900,1.00000",
-      "srgb:0.13500,0.18100,0.33700,1.00000"
+      "srgb:1.00000,1.00000,1.00000,1.00000",
+      "srgb:0.95400,0.96100,0.98500,1.00000"
     ]
   },
   "groups" : [
@@ -10,27 +10,28 @@
       "layers" : [
         {
           "glass" : true,
-          "image-name" : "Play.png",
-          "name" : "Play"
+          "image-name" : "TurningPage.png",
+          "name" : "Turning page"
         }
       ],
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 0.25
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.28
       }
     },
     {
       "layers" : [
         {
-          "glass" : true,
-          "image-name" : "Portal.png",
-          "name" : "Portal"
+          "glass" : false,
+          "image-name" : "LeftPage.png",
+          "name" : "Left page"
+        },
+        {
+          "glass" : false,
+          "image-name" : "RightPage.png",
+          "name" : "Right page"
         }
-      ],
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.24
-      }
+      ]
     }
   ],
   "supported-platforms" : {

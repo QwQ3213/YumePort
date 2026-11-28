@@ -144,11 +144,12 @@ struct FeaturedArtworkScrim: View {
 struct FeaturedGameTitle: View {
     let game: Game
     let size: CGFloat
+    var color = YumePalette.paper
 
     var body: some View {
         Text(game.displayTitle)
             .font(.system(size: size, weight: .regular, design: .serif).italic())
-            .foregroundStyle(YumePalette.paper)
+            .foregroundStyle(color)
             .lineLimit(2)
             .minimumScaleFactor(0.58)
             .accessibilityAddTraits(.isHeader)

@@ -20,6 +20,7 @@ struct GameLibraryScreen: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @FocusState private var shelfFocused: Bool
     @State private var captionHeight: CGFloat = 0
+    @State private var featuredSize: CGSize = .zero
 
     private var selectedIndex: Int { games.firstIndex(where: { $0.id == selected.id }) ?? 0 }
 
@@ -131,14 +132,9 @@ struct GameLibraryScreen: View {
         ZStack(alignment: .bottomLeading) {
             LibraryHeroBackdrop(game: selected, captionHeight: captionHeight)
             VStack(alignment: .leading, spacing: 14) {
-                if !selected.isDemo {
-                    Label("KiriKiri", systemImage: "gamecontroller")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(YumePalette.accent(for: selected))
-                }
-                FeaturedGameTitle(game: selected, size: titleSize)
-                    .id(selected.id)
-                    .accessibilityIdentifier("featured-title")
+                FeaturedArtworkCaption(
+                    game: selected, size: titleSize, viewport: featuredSize, captionHeight: captionHeight
+                )
                 HStack(spacing: 12) {
                     GamePrimaryButton(game: selected, running: runningGameID == selected.id) {
                         onPlay(selected)
@@ -159,6 +155,8 @@ struct GameLibraryScreen: View {
             .padding(.bottom, 20)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { captionHeight = $0 }
         }
+        .coordinateSpace(name: FeaturedArtworkCaption.coordinateSpace)
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { featuredSize = $0 }
     }
 
     private func shelf(cardWidth: CGFloat) -> some View {

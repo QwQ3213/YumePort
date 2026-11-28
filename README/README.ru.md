@@ -1,10 +1,12 @@
 # YumePort
 
+<img src="assets/yumeport-icon.png" width="96" height="96" alt="YumePort">
+
 YumePort — приложение для запуска визуальных новелл (Galgame) на macOS. Первая версия предназначена для игр KiriKiri (KRKR) и включает KiriKiri SDL3. Игру можно импортировать и запустить без отдельной установки движка.
 
 [简体中文](../README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · [日本語](README.ja.md) · **Русский**
 
-> На снимках показана сборка для разработки. Установщик появится на странице GitHub Releases после выпуска.
+Образ диска для macOS можно скачать на странице [GitHub Releases](https://github.com/QwQ3213/YumePort/releases).
 
 ![Избранное в библиотеке YumePort на русском языке](screenshots/ru/featured.jpg)
 
@@ -52,4 +54,7 @@ TEST_RUNNER_YUMEPORT_KRKR_TEST_RUNTIME=bundled \
 
 ## История звёзд
 
-[График звёзд YumePort на GitHub](https://www.star-history.com/#QwQ3213/YumePort&type=date)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=QwQ3213/YumePort&amp;type=date&amp;theme=dark">
+  <img alt="История звёзд YumePort на GitHub" src="https://api.star-history.com/svg?repos=QwQ3213/YumePort&amp;type=date">
+</picture>

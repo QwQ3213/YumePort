@@ -1,10 +1,12 @@
 # YumePort
 
+<img src="assets/yumeport-icon.png" width="96" height="96" alt="YumePort">
+
 YumePort は、macOS 向けのギャルゲーム（Galgame）やビジュアルノベル用のランチャーです。初期バージョンは吉里吉里（KiriKiri／KRKR）製のゲームに対応しています。KiriKiri SDL3 を同梱しているため、ゲームを読み込めば別途ランタイムをインストールせずに起動できます。
 
 [简体中文](../README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · **日本語** · [Русский](README.ru.md)
 
-> スクリーンショットは開発版のものです。インストーラは準備ができ次第、GitHub Releases で公開します。
+macOS 用のディスクイメージは [GitHub Releases](https://github.com/QwQ3213/YumePort/releases) からダウンロードできます。
 
 ![YumePort の日本語版ライブラリの特集表示](screenshots/ja/featured.jpg)
 
@@ -52,4 +54,7 @@ TEST_RUNNER_YUMEPORT_KRKR_TEST_RUNTIME=bundled \
 
 ## スターの推移
 
-[GitHub スターの推移を見る](https://www.star-history.com/#QwQ3213/YumePort&type=date)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=QwQ3213/YumePort&amp;type=date&amp;theme=dark">
+  <img alt="YumePort の GitHub スターの推移" src="https://api.star-history.com/svg?repos=QwQ3213/YumePort&amp;type=date">
+</picture>

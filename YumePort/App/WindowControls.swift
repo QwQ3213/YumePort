@@ -5,11 +5,12 @@ struct WindowControls: View {
     @Environment(\.controlActiveState) private var activeState
     @State private var windowReference: WindowReference?
     @State private var isFullScreen = false
+    @State private var hoveredControl: String?
 
     private var window: NSWindow? { windowReference?.window }
 
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 0) {
             control("Close Window", icon: "xmark",
                     id: "window-close") { window?.performClose(nil) }
             control("Minimize Window", icon: "minus",
@@ -21,6 +22,7 @@ struct WindowControls: View {
                 window?.toggleFullScreen(nil)
             }
         }
+        .glassSurface(.capsule, style: YumePalette.controlGlass)
         .disabled(window == nil)
         .opacity(activeState == .inactive ? 0.68 : 1)
         .background {
@@ -44,8 +46,24 @@ struct WindowControls: View {
         Button(action: action) {
             Image(systemName: icon)
                 .toolbarIconLabel()
+                .frame(width: 32, height: YumePalette.toolbarControlHeight)
+                .background {
+                    if hoveredControl == id {
+                        Circle()
+                            .fill(.primary.opacity(0.13))
+                            .frame(width: YumePalette.toolbarControlHeight - 6)
+                    }
+                }
+                .contentShape(Rectangle())
         }
-        .nativeIconButton()
+        .buttonStyle(.plain)
+        .onHover { isHovered in
+            if isHovered {
+                hoveredControl = id
+            } else if hoveredControl == id {
+                hoveredControl = nil
+            }
+        }
         .accessibilityLabel(Text(title))
         .accessibilityIdentifier(id)
         .help(Text(title))
