@@ -163,9 +163,13 @@ struct YumePortWindow: View {
                 }
             } label: {
                 Label("Library", systemImage: detail == nil && !importing ? "books.vertical" : "chevron.left")
-                    .frame(minHeight: 20)
+                    .font(.system(size: 13, weight: .semibold))
+                    .padding(.horizontal, 13)
+                    .frame(height: YumePalette.toolbarControlHeight)
+                    .contentShape(Capsule())
+                    .glassSurface(.capsule, interactive: true, style: YumePalette.controlGlass)
             }
-            .nativeAction()
+            .buttonStyle(.plain)
             .help(detail == nil && !importing ? "Go to First Game" : "Back to Library")
             .accessibilityIdentifier(detail == nil && !importing ? "show-library" : "back-to-library")
             Spacer(minLength: 10)
@@ -175,10 +179,9 @@ struct YumePortWindow: View {
             }
             if !importing {
                 Button { showImport(true) } label: {
-                    Image(systemName: "plus")
-                        .toolbarIconLabel()
+                    toolbarCircleIcon("plus")
                 }
-                .nativeIconButton()
+                .buttonStyle(.plain)
                 .keyboardShortcut("o", modifiers: .command)
                 .accessibilityLabel("Import Game")
                 .accessibilityIdentifier("import-game")
@@ -186,10 +189,9 @@ struct YumePortWindow: View {
             }
 
             SettingsLink {
-                Image(systemName: "slider.horizontal.3")
-                    .toolbarIconLabel()
+                toolbarCircleIcon("slider.horizontal.3")
             }
-            .nativeIconButton()
+            .buttonStyle(.plain)
             .accessibilityLabel("Settings")
             .accessibilityIdentifier("show-settings")
             .help("Settings")
@@ -197,6 +199,15 @@ struct YumePortWindow: View {
         .padding(.leading, YumePalette.margin)
         .padding(.trailing, YumePalette.margin)
         .frame(height: YumePalette.toolbarControlHeight)
+    }
+
+    private func toolbarCircleIcon(_ name: String) -> some View {
+        let height = YumePalette.toolbarControlHeight
+        return Image(systemName: name)
+            .toolbarIconLabel()
+            .frame(width: height, height: height)
+            .contentShape(Circle())
+            .glassSurface(.circle, interactive: true, style: YumePalette.controlGlass)
     }
 
     private var layoutPicker: some View {
