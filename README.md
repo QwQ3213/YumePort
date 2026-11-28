@@ -1,10 +1,12 @@
 # YumePort
 
+<img src="README/assets/yumeport-icon.png" width="96" height="96" alt="YumePort">
+
 YumePort 是一款 macOS Galgame（视觉小说）启动器，首版面向吉里吉里（KiriKiri／KRKR）游戏。应用内置 KiriKiri SDL3，导入游戏后就可以从游戏库启动，无需另外安装运行时。
 
 **简体中文** · [繁體中文](README/README.zh-Hant.md) · [English](README/README.en.md) · [日本語](README/README.ja.md) · [Русский](README/README.ru.md)
 
-> 截图来自开发版本。正式安装包发布后，可在 GitHub Releases 下载。
+macOS 安装包可在 [GitHub Releases](https://github.com/QwQ3213/YumePort/releases) 下载。
 
 ![YumePort 简体中文界面的精选游戏库](README/screenshots/zh-Hans/featured.jpg)
 
@@ -52,9 +54,7 @@ TEST_RUNNER_YUMEPORT_KRKR_TEST_RUNTIME=bundled \
 
 ## Star 趋势
 
-<a href="https://www.star-history.com/#QwQ3213/YumePort&amp;type=date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=QwQ3213/YumePort&amp;type=date&amp;theme=dark">
-    <img alt="YumePort 的 GitHub Star 趋势" src="https://api.star-history.com/svg?repos=QwQ3213/YumePort&amp;type=date">
-  </picture>
-</a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=QwQ3213/YumePort&amp;type=date&amp;theme=dark">
+  <img alt="YumePort 的 GitHub Star 趋势" src="https://api.star-history.com/svg?repos=QwQ3213/YumePort&amp;type=date">
+</picture>
