@@ -1,6 +1,6 @@
 # YumePort
 
-YumePort 是 macOS 的視覺小說啟動器，第一版以吉里吉里（KiriKiri／KRKR）遊戲為主。App 內建 KiriKiri SDL3，匯入遊戲後即可從遊戲庫啟動，無須另外安裝執行環境。
+YumePort 是 macOS 的 Galgame（視覺小說）啟動器，第一版以吉里吉里（KiriKiri／KRKR）遊戲為主。App 內建 KiriKiri SDL3，匯入遊戲後即可從遊戲庫啟動，無須另外安裝執行環境。
 
 [简体中文](../README.md) · **繁體中文** · [English](README.en.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 

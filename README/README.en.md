@@ -1,6 +1,6 @@
 # YumePort
 
-YumePort is a macOS launcher for visual novels. The first version focuses on KiriKiri (KRKR) games and includes KiriKiri SDL3, so you can import and launch games without installing a separate runtime.
+YumePort is a macOS launcher for Galgames (visual novels). The first version focuses on KiriKiri (KRKR) games and includes KiriKiri SDL3, so you can import and launch games without installing a separate runtime.
 
 [简体中文](../README.md) · [繁體中文](README.zh-Hant.md) · **English** · [日本語](README.ja.md) · [Русский](README.ru.md)
 

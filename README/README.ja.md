@@ -1,6 +1,6 @@
 # YumePort
 
-YumePort は、macOS 向けのビジュアルノベル用ランチャーです。初期バージョンは吉里吉里（KiriKiri／KRKR）製のゲームに対応しています。KiriKiri SDL3 を同梱しているため、ゲームを読み込めば別途ランタイムをインストールせずに起動できます。
+YumePort は、macOS 向けのギャルゲーム（Galgame）やビジュアルノベル用のランチャーです。初期バージョンは吉里吉里（KiriKiri／KRKR）製のゲームに対応しています。KiriKiri SDL3 を同梱しているため、ゲームを読み込めば別途ランタイムをインストールせずに起動できます。
 
 [简体中文](../README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · **日本語** · [Русский](README.ru.md)
 
