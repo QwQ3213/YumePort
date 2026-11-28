@@ -23,6 +23,15 @@ struct SettingsScreen: View {
                         Text("Appearance")
                         appearanceRow
                     }
+                    if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
+                        GridRow {
+                            Text("Version")
+                            Text(version)
+                                .monospacedDigit()
+                                .textSelection(.enabled)
+                                .accessibilityIdentifier("application-version")
+                        }
+                    }
                 }
             }
 
