@@ -1,0 +1,54 @@
+# YumePort
+
+YumePort is a macOS launcher for Galgames (visual novels). The first version focuses on KiriKiri (KRKR) games and includes KiriKiri SDL3, so you can import and launch games without installing a separate runtime.
+
+[简体中文](../README.md) · [繁體中文](README.zh-Hant.md) · **English** · [日本語](README.ja.md) · [Русский](README.ru.md)
+
+> The screenshots show a development build. GitHub’s `main` currently contains the project documentation. The app source and installer are pending publication. The build and import steps below apply to versions that include the Xcode project.
+
+![YumePort's featured game library in English](screenshots/en/featured.jpg)
+
+| Cover carousel | Game import |
+| --- | --- |
+| ![The English 3D cover carousel with a background that follows the selected game](screenshots/en/carousel.jpg) | ![The English import page with a drop zone and an XP3 picker](screenshots/en/import.jpg) |
+
+## Features
+
+- **Browse your library.** Switch between featured, carousel, and grid views. Search by game title or notes.
+- **Organize local games.** Edit display names, notes, and covers. See total playtime and reveal the game folder in Finder.
+- **Launch KRKR games.** Use the bundled engine, or select a custom macOS KRKR runtime and check the latest launch log in Settings.
+- **Choose your appearance and language.** Use light mode, dark mode, or the system setting. The app supports Simplified Chinese, Traditional Chinese, English, Japanese, and Russian.
+
+## Run from source
+
+The app targets macOS 14 or later. Use Xcode 26 or later to build it.
+
+```sh
+git clone https://github.com/QwQ3213/YumePort.git
+cd YumePort
+open YumePort.xcodeproj
+```
+
+In Xcode, select **YumePort → My Mac** and press **⌘R**. See [GitHub Releases](https://github.com/QwQ3213/YumePort/releases) for release status.
+
+## Import and launch a game
+
+1. Extract the game, select **+** in the toolbar, then drop the game folder, an `.xp3` archive, or `startup.tjs` into the import page. You can also use the file picker.
+2. If the game has several XP3 archives, choose the main archive containing the startup script and keep the other resources in the same folder.
+3. Confirm the import, open the game in your library, and select **Play**. Compatibility depends on the game and its plugins. If launching fails, check the runtime log in **Settings (⌘,)**.
+
+## Development
+
+- [Project structure](../docs/project-structure.md)
+- [Report an issue](https://github.com/QwQ3213/YumePort/issues)
+
+Run the following in a logged-in macOS desktop session to check that the bundled runtime can launch and exit a sample game in both loose-script and XP3 forms.
+
+```sh
+TEST_RUNNER_YUMEPORT_KRKR_TEST_RUNTIME=bundled \
+  xcodebuild -scheme YumePort -destination 'platform=macOS' test
+```
+
+## Star history
+
+[View YumePort's GitHub star history](https://www.star-history.com/#QwQ3213/YumePort&type=date)
