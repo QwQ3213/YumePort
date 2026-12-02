@@ -2,7 +2,7 @@
 
 <img src="README/assets/yumeport-icon.png" width="96" height="96" alt="YumePort">
 
-YumePort 是一款 macOS Galgame（视觉小说）启动器，首版面向吉里吉里（KiriKiri／KRKR）游戏。应用内置 KiriKiri SDL3，导入游戏后就可以从游戏库启动，无需另外安装运行时。
+YumePort 是一款 macOS Galgame（视觉小说）启动器，首版面向吉里吉里（KiriKiri／KRKR）游戏。应用内置 KiriKiri SDL3，导入后即可从游戏库启动。Apple 芯片 Mac 也可以配置独立的 Hitode 运行器，运行兼容的 32 位 x86 Windows 视觉小说。
 
 **简体中文** · [繁體中文](README/README.zh-Hant.md) · [English](README/README.en.md) · [日本語](README/README.ja.md) · [Русский](README/README.ru.md)
 
@@ -17,7 +17,9 @@ macOS 安装包可在 [GitHub Releases](https://github.com/QwQ3213/YumePort/rele
 ## 功能
 
 - **浏览游戏库**：在精选、封面轮播和网格之间切换，按游戏名称或备注搜索。
-- **整理本地游戏**：自定义显示名称、备注和封面，查看累计游玩时间，在 Finder 中找到游戏文件夹。
+- **整理本地游戏**：扫描并挑选游戏，按标题、最近游玩或时长排序，管理收藏，关联 VNDB 条目和封面，查看累计游玩时间和近 30 天统计。
+- **备份存档**：选择游戏的专用存档文件夹，建立本地备份、导入现有存档或恢复快照。
+- **启动 Windows 游戏**：导入 32 位 x86 EXE。在 Apple 芯片 Mac 上，使用 [独立 Hitode 运行器](docs/hitode-runtime.md)，按游戏配置文本编码、初始画布、音频和光盘映像。
 - **启动 KRKR 游戏**：使用内置运行时，也可在设置中选择自定义的 macOS KRKR 运行时并查看最近的运行日志。
 - **调整界面**：在设置中切换浅色、深色或跟随系统。界面支持简体中文、繁体中文、英语、日语和俄语。
 
@@ -37,7 +39,8 @@ open YumePort.xcodeproj
 
 1. 解压游戏后，点击工具栏的 **+**，将游戏文件夹、`.xp3` 或 `startup.tjs` 拖入导入页，也可以直接选择文件。
 2. 如果游戏包含多个 XP3，选择含启动脚本的主归档，并将其他资源保留在同一文件夹。
-3. 确认导入，在游戏库打开游戏并点击 **开始游戏**。兼容性取决于游戏及其所用插件。启动失败时，可以前往 **设置（⌘,）** 查看运行日志。
+3. Windows 游戏可直接选择 `.exe`。也可以扫描游戏根目录，再选择需要导入的项目。首次启动 Windows 游戏前，在 **设置（⌘,）→ Windows 运行时** 配置 [Hitode](docs/hitode-runtime.md)。
+4. 确认导入，在游戏库打开游戏并点击 **开始游戏**。兼容性取决于游戏及其所用插件。启动失败时，可以前往设置查看对应的运行日志。
 
 ## 开发
 

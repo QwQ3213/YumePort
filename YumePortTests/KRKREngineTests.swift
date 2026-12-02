@@ -10,7 +10,8 @@ struct KRKREngineTests {
         let storage = LibraryStorage(directory: root)
         let library = GameLibrary(storage: storage)
         let builtIn = try #require(library.builtInRuntimeURL)
-        #expect(builtIn.path.hasPrefix(Bundle.main.bundleURL.path + "/Contents/Helpers/"))
+        let bundle = Bundle.main.bundleURL.resolvingSymlinksInPath()
+        #expect(builtIn.resolvingSymlinksInPath().path.hasPrefix(bundle.path + "/Contents/Helpers/"))
         #expect(library.runtimeURL == builtIn)
 
         let custom = URL(fileURLWithPath: "/usr/bin/true")

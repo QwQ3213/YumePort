@@ -4,6 +4,7 @@ struct LibraryDocument: Codable, Equatable {
     var games: [Game] = []
     var sessions: [PlaySession] = []
     var runtimePath: String?
+    var hitodeRuntime: HitodeRuntimeSelection?
 
     func playtime(for gameID: UUID, excluding sessionID: UUID? = nil) -> TimeInterval {
         sessions.reduce(0) { total, session in

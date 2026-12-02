@@ -1,9 +1,14 @@
 import Foundation
 
+enum GameBackend: String, Codable, Sendable {
+    case kirikiri
+    case hitode
+}
+
 struct Game: Identifiable, Codable, Equatable, Sendable {
     let id: UUID
     let title: String
-    let folderPath: String?
+    var folderPath: String?
     var coverName: String?
     let demoArtwork: String?
     let demoSeconds: Int?
@@ -11,10 +16,21 @@ struct Game: Identifiable, Codable, Equatable, Sendable {
     var customCoverPath: String?
     var customTitle: String?
     var notes: String?
+    var backend: GameBackend?
+    var hitodeSettings: HitodeGameSettings?
+    var vndb: VNDBMetadata?
+    var saveFolderPath: String?
+    var favorite: Bool?
+    var archivedFromLibrary: Bool?
+
+    var launchBackend: GameBackend { backend ?? .kirikiri }
 
     var isDemo: Bool { folderPath == nil }
     var displayTitle: String { customTitle ?? title }
-    var searchText: String { [title, customTitle, notes].compactMap { $0 }.joined(separator: "\n") }
+    var searchText: String {
+        ([title, customTitle, notes, vndb?.title, vndb?.alternateTitle].compactMap { $0 } + (vndb?.aliases ?? []))
+            .joined(separator: "\n")
+    }
 
     var folderURL: URL? {
         folderPath.map { URL(fileURLWithPath: $0, isDirectory: true) }
@@ -23,6 +39,9 @@ struct Game: Identifiable, Codable, Equatable, Sendable {
     var coverURL: URL? {
         if let customCoverPath, FileManager.default.isReadableFile(atPath: customCoverPath) {
             return URL(fileURLWithPath: customCoverPath)
+        }
+        if let path = vndb?.cachedCoverPath, FileManager.default.isReadableFile(atPath: path) {
+            return URL(fileURLWithPath: path)
         }
         guard let folderURL, let coverName else { return nil }
         let cover = folderURL.appendingPathComponent(coverName)

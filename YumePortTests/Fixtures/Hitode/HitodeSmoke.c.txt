@@ -1,0 +1,58 @@
+/* Original Win32 fixture for YumePort. No CRT or game assets are required. */
+typedef void *HANDLE;
+typedef unsigned long DWORD;
+typedef int BOOL;
+
+__declspec(dllimport) HANDLE __stdcall CreateFileA(const char *, DWORD, DWORD, void *, DWORD, DWORD, HANDLE);
+__declspec(dllimport) BOOL __stdcall ReadFile(HANDLE, void *, DWORD, DWORD *, void *);
+__declspec(dllimport) BOOL __stdcall WriteFile(HANDLE, const void *, DWORD, DWORD *, void *);
+__declspec(dllimport) DWORD __stdcall SetFilePointer(HANDLE, long, long *, DWORD);
+__declspec(dllimport) BOOL __stdcall CloseHandle(HANDLE);
+__declspec(dllimport) void __stdcall Sleep(DWORD);
+__declspec(dllimport) __declspec(noreturn) void __stdcall ExitProcess(DWORD);
+
+__declspec(dllimport) HANDLE __stdcall CreateWindowExA(DWORD, const char *, const char *, DWORD, int, int,
+                                                      int, int, HANDLE, HANDLE, HANDLE, void *);
+__declspec(dllimport) BOOL __stdcall UpdateWindow(HANDLE);
+__declspec(dllimport) BOOL __stdcall PeekMessageA(void *, HANDLE, unsigned, unsigned, unsigned);
+__declspec(dllimport) BOOL __stdcall TranslateMessage(const void *);
+__declspec(dllimport) long __stdcall DispatchMessageA(const void *);
+__declspec(dllimport) BOOL __stdcall DestroyWindow(HANDLE);
+
+static DWORD advance_counter(const char *path)
+{
+    char value = '0';
+    DWORD length;
+    HANDLE save = CreateFileA(path, 0xc0000000ul, 1, 0, 4, 0x80, 0);
+    if (save == (HANDLE)-1) return 1;
+    if (!ReadFile(save, &value, 1, &length, 0)) return 2;
+    if (length && (value < '0' || value > '9')) return 3;
+    if (SetFilePointer(save, 0, 0, 0) != 0) return 4;
+    value = value == '9' ? '0' : value + 1;
+    if (!WriteFile(save, &value, 1, &length, 0) || length != 1) return 5;
+    if (!CloseHandle(save)) return 6;
+    return 0;
+}
+
+void mainCRTStartup(void)
+{
+    DWORD adjacent = advance_counter("yumeport-smoke.dat");
+    if (adjacent) ExitProcess(10 + adjacent);
+    DWORD prefix = advance_counter("C:\\yumeport-smoke.dat");
+    if (prefix) ExitProcess(20 + prefix);
+
+    HANDLE window = CreateWindowExA(0, "STATIC", "YumePort Windows smoke test", 0x10cf0000ul,
+                                    40, 40, 320, 220, 0, 0, 0, 0);
+    if (!window) ExitProcess(30);
+    UpdateWindow(window);
+    for (int tick = 0; tick < 30; ++tick) {
+        DWORD message[8];
+        while (PeekMessageA(message, 0, 0, 0, 1)) {
+            TranslateMessage(message);
+            DispatchMessageA(message);
+        }
+        Sleep(10);
+    }
+    DestroyWindow(window);
+    ExitProcess(0);
+}
