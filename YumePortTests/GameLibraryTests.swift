@@ -153,6 +153,41 @@ struct GameLibraryTests {
         #expect(throws: LibraryFailure.missingGameEntry) { try reopened.play(imported) }
     }
 
+    @Test func relinksAnImportedGameAndRestoresItsLibraryStateAfterRemoval() throws {
+        let fixture = try Fixture()
+        defer { fixture.remove() }
+        let library = GameLibrary(storage: fixture.storage)
+        let game = try library.add(location: fixture.game)
+        let saveFolder = fixture.game.appendingPathComponent("Saves", isDirectory: true)
+        try FileManager.default.createDirectory(at: saveFolder, withIntermediateDirectories: true)
+        try library.setSaveFolder(saveFolder, for: game)
+        try library.toggleFavorite(game)
+        try library.updateDetails(for: game, title: "Title", notes: "Notes")
+        let relocation = fixture.root.appendingPathComponent("Relocated Game 日本語", isDirectory: true)
+        try FileManager.default.moveItem(at: fixture.game, to: relocation)
+        try library.relink(game, to: relocation)
+
+        let moved = try #require(library.games.first)
+        #expect(moved.id == game.id)
+        #expect(moved.displayTitle == "Title")
+        #expect(moved.notes == "Notes")
+        #expect(moved.favorite == true)
+        #expect(moved.launchBackend == .kirikiri)
+        #expect(moved.saveFolderPath == relocation.appendingPathComponent("Saves").path)
+        #expect(library.importedEntries() == [relocation.appendingPathComponent("startup.tjs")])
+
+        try library.removeFromLibrary(moved)
+        let onlySampleGames = library.games.allSatisfy { $0.isDemo }
+        #expect(onlySampleGames)
+        #expect(library.importedEntries().isEmpty)
+        #expect(FileManager.default.fileExists(atPath: relocation.appendingPathComponent("startup.tjs").path))
+
+        let reopened = GameLibrary(storage: fixture.storage)
+        let restored = try reopened.add(location: relocation)
+        #expect(restored == moved)
+        #expect(reopened.games.count == 1)
+    }
+
     @Test func translatesApplicationStringsInAllFiveLanguages() {
         #expect(AppLanguage.english.text("Search Library") == "Search Library")
         #expect(AppLanguage.simplifiedChinese.text("Search Library") == "搜索游戏")

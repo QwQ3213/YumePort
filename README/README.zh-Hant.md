@@ -4,6 +4,8 @@
 
 YumePort 是 macOS 的 Galgame（視覺小說）啟動器，第一版以吉里吉里（KiriKiri／KRKR）遊戲為主。App 內建 KiriKiri SDL3，匯入遊戲後即可從遊戲庫啟動，無須另外安裝執行環境。
 
+搭載 Apple 晶片的 Mac 也可透過獨立的 [Hitode 執行器](../docs/hitode-runtime.md) 啟動相容的 32 位元 x86 Windows 遊戲。遊戲庫支援資料夾掃描、收藏、VNDB 中繼資料、遊玩統計和本機存檔備份。
+
 [简体中文](../README.md) · **繁體中文** · [English](README.en.md) · [日本語](README.ja.md) · [Русский](README.ru.md)
 
 macOS 安裝檔可在 [GitHub Releases](https://github.com/QwQ3213/YumePort/releases) 下載。

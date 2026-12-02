@@ -4,6 +4,8 @@
 
 YumePort は、macOS 向けのギャルゲーム（Galgame）やビジュアルノベル用のランチャーです。初期バージョンは吉里吉里（KiriKiri／KRKR）製のゲームに対応しています。KiriKiri SDL3 を同梱しているため、ゲームを読み込めば別途ランタイムをインストールせずに起動できます。
 
+Apple シリコン搭載 Mac では、独立した [Hitode ランナー](../docs/hitode-runtime.md) で対応する 32 ビット x86 Windows ゲームも起動できます。ライブラリではフォルダのスキャン、お気に入り、VNDB メタデータ、プレイ統計、ローカルのセーブバックアップが利用できます。
+
 [简体中文](../README.md) · [繁體中文](README.zh-Hant.md) · [English](README.en.md) · **日本語** · [Русский](README.ru.md)
 
 macOS 用のディスクイメージは [GitHub Releases](https://github.com/QwQ3213/YumePort/releases) からダウンロードできます。

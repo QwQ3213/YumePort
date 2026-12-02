@@ -10,14 +10,33 @@ struct YumePortWindow: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @FocusState private var searchFocused: Bool
     @AppStorage("libraryLayout") private var layout = LibraryLayout.featured
+    @AppStorage("libraryOrder") private var order = LibraryOrder.imported
+    @AppStorage("libraryFavoritesOnly") private var favoritesOnly = false
     @State private var selectedID: UUID?
     @State private var detailID: UUID?
     @State private var query = ""
     @State private var importing = false
     @State private var editingGame = false
+    @State private var showingStats = false
 
     private var filteredGames: [Game] {
-        library.games.filter { MatchHighlight.matches($0.searchText, query: query, locale: locale) }
+        let matching = library.games.filter {
+            (!favoritesOnly || $0.favorite == true) && MatchHighlight.matches($0.searchText, query: query, locale: locale)
+        }
+        switch order {
+        case .imported:
+            return matching
+        case .title:
+            return matching.sorted {
+                $0.displayTitle.compare($1.displayTitle, options: [.caseInsensitive, .numeric], locale: locale) == .orderedAscending
+            }
+        case .recent:
+            let dates = Dictionary(uniqueKeysWithValues: matching.map { ($0.id, library.lastPlayed(for: $0) ?? .distantPast) })
+            return matching.sorted { dates[$0.id, default: .distantPast] > dates[$1.id, default: .distantPast] }
+        case .playtime:
+            let durations = Dictionary(uniqueKeysWithValues: matching.map { ($0.id, library.secondsPlayed(for: $0)) })
+            return matching.sorted { durations[$0.id, default: 0] > durations[$1.id, default: 0] }
+        }
     }
 
     private var detail: Game? {
@@ -59,6 +78,16 @@ struct YumePortWindow: View {
         }
         .background(YumePalette.window)
         .foregroundStyle(.primary)
+        .sheet(isPresented: $showingStats) {
+            PlayStatsScreen(library: library)
+        }
+        .task {
+            while !Task.isCancelled {
+                do { try await Task.sleep(for: .seconds(60)) }
+                catch { break }
+                library.checkpointPlaytime()
+            }
+        }
         .onExitCommand {
             if library.errorMessage != nil {
                 library.errorMessage = nil
@@ -88,7 +117,7 @@ struct YumePortWindow: View {
     @ViewBuilder
     private var content: some View {
         if importing {
-            GameImportScreen(onImport: addGame)
+            GameImportScreen(onImport: addGame, importedEntries: library.importedEntries, onImportMultiple: addGames)
                 .transition(.opacity)
         } else if let detail {
             GameDetailsScreen(game: detail, library: library) {
@@ -127,11 +156,18 @@ struct YumePortWindow: View {
                 .accessibilityHidden(true)
             Text("No Matching Games")
                 .font(.title3.weight(.semibold))
-            Text("Try a different title or note.")
+            Text(favoritesOnly ? "Add favorites from a game’s details, or show all games." : "Try a different title or note.")
                 .font(.callout)
                 .foregroundStyle(YumePalette.secondary)
-            Button { query = "" } label: {
-                Label("Clear Search", systemImage: "xmark.circle")
+            Button {
+                query = ""
+                favoritesOnly = false
+            } label: {
+                if favoritesOnly {
+                    Label("Show All Games", systemImage: "books.vertical")
+                } else {
+                    Label("Clear Search", systemImage: "xmark.circle")
+                }
             }
             .nativeAction()
             .padding(.top, 7)
@@ -175,6 +211,7 @@ struct YumePortWindow: View {
             Spacer(minLength: 10)
             if detail == nil && !importing {
                 layoutPicker
+                libraryOptions
                 searchField
             }
             if !importing {
@@ -208,6 +245,27 @@ struct YumePortWindow: View {
             .frame(width: height, height: height)
             .contentShape(Circle())
             .glassSurface(.circle, interactive: true, style: YumePalette.controlGlass)
+    }
+
+    private var libraryOptions: some View {
+        Menu {
+            Picker("Sort Games", selection: $order) {
+                Text("Import Order").tag(LibraryOrder.imported)
+                Text("Title").tag(LibraryOrder.title)
+                Text("Recently Played").tag(LibraryOrder.recent)
+                Text("Most Played").tag(LibraryOrder.playtime)
+            }
+            Toggle("Favorites Only", isOn: $favoritesOnly)
+            Divider()
+            Button("Play Statistics", systemImage: "chart.bar") { showingStats = true }
+        } label: {
+            toolbarCircleIcon(favoritesOnly ? "star.fill" : "line.3.horizontal.decrease")
+        }
+        .menuStyle(.borderlessButton)
+        .menuIndicator(.hidden)
+        .fixedSize()
+        .help("Sort and Filter Games")
+        .accessibilityLabel("Sort and Filter Games")
     }
 
     private var layoutPicker: some View {
@@ -302,9 +360,25 @@ struct YumePortWindow: View {
     private func addGame(_ url: URL) throws {
         let game = try library.add(location: url)
         query = ""
+        favoritesOnly = false
         selectedID = game.id
         showDetail(nil)
         showImport(false)
+    }
+
+    private func addGames(_ entries: [URL]) -> [String] {
+        var errors = [String]()
+        for entry in entries {
+            do {
+                let game = try library.add(location: entry)
+                selectedID = game.id
+                favoritesOnly = false
+                query = ""
+            } catch {
+                errors.append(AppLanguage.text("\(entry.lastPathComponent) could not be imported. \(error.localizedDescription)"))
+            }
+        }
+        return errors
     }
 
     private func play(_ game: Game) {
@@ -312,7 +386,7 @@ struct YumePortWindow: View {
             showImport(true)
             return
         }
-        guard library.runtimeURL != nil else {
+        if game.launchBackend == .kirikiri, library.runtimeURL == nil {
             RuntimeSelectionPanel.select(for: library) { result in
                 switch result {
                 case .success: play(game)
@@ -352,4 +426,11 @@ struct YumePortWindow: View {
             library.errorMessage = error.localizedDescription
         }
     }
+}
+
+private enum LibraryOrder: String {
+    case imported
+    case title
+    case recent
+    case playtime
 }

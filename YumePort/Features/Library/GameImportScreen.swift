@@ -4,8 +4,11 @@ import UniformTypeIdentifiers
 
 struct GameImportScreen: View {
     let onImport: (URL) throws -> Void
+    let importedEntries: () -> Set<URL>
+    let onImportMultiple: ([URL]) -> [String]
 
     @State private var selection: URL?
+    @State private var scanSelection: ScanSelection?
     @State private var isDropTargeted = false
     @State private var errorMessage: String?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -26,6 +29,9 @@ struct GameImportScreen: View {
         }
         .background(YumePalette.window)
         .accessibilityIdentifier("game-import-page")
+        .sheet(item: $scanSelection) { scan in
+            GameFolderScanScreen(root: scan.folder, existingEntries: importedEntries(), onImport: onImportMultiple)
+        }
     }
 
     private var instructions: some View {
@@ -35,6 +41,7 @@ struct GameImportScreen: View {
                 .accessibilityAddTraits(.isHeader)
             instruction("Game Folder", icon: "folder", text: "Choose the folder containing startup.tjs or the main XP3 archive.")
             instruction("Specific XP3", icon: "doc", text: "Choose the XP3 you want to launch. Keep the other game files beside it.")
+            instruction("Windows Game", icon: "desktopcomputer", text: "Choose the game’s 32-bit EXE. Windows games use a separate Hitode runner on Apple silicon.")
             Label("Extract .rar or .zip files before importing.", systemImage: "archivebox")
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -50,6 +57,10 @@ struct GameImportScreen: View {
                 HStack(spacing: 10) { fileChoices }
                 VStack(spacing: 8) { fileChoices }
             }
+            Button(action: chooseScanFolder) {
+                Label("Scan Folder", systemImage: "folder.badge.questionmark")
+            }
+            .nativeAction()
             if let errorMessage {
                 Label(errorMessage, systemImage: "exclamationmark.circle")
                     .font(.callout)
@@ -110,7 +121,7 @@ struct GameImportScreen: View {
             } else {
                 Text("Drop a game folder or file here")
                     .font(.headline)
-                Text(verbatim: "XP3 · startup.tjs")
+                Text(verbatim: "XP3 · startup.tjs · EXE")
                     .font(.caption)
                     .foregroundStyle(YumePalette.secondary)
             }
@@ -154,12 +165,25 @@ struct GameImportScreen: View {
             .frame(maxWidth: .infinity)
     }
 
+    private struct ScanSelection: Identifiable {
+        let folder: URL
+        var id: URL { folder }
+    }
+
+    private func chooseScanFolder() {
+        let panel = NSOpenPanel()
+        panel.title = AppLanguage.text("Scan Folder")
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        LocalFilePanel.present(panel) { scanSelection = ScanSelection(folder: $0) }
+    }
+
     private func choose(xp3Only: Bool) {
         let panel = NSOpenPanel()
         panel.title = xp3Only ? AppLanguage.text("Choose XP3") : AppLanguage.text("Choose Folder or File")
         panel.prompt = AppLanguage.text("Choose")
         panel.canChooseDirectories = !xp3Only
-        panel.allowedContentTypes = (xp3Only ? ["xp3"] : ["xp3", "tjs"]).compactMap { UTType(filenameExtension: $0) }
+        panel.allowedContentTypes = (xp3Only ? ["xp3"] : ["xp3", "tjs", "exe"]).compactMap { UTType(filenameExtension: $0) }
         LocalFilePanel.present(panel, onSelection: stage)
     }
 
@@ -181,7 +205,7 @@ struct GameImportScreen: View {
     private func stage(_ url: URL) {
         guard url.isFileURL else { return }
         let isDirectory = (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true
-        guard isDirectory || KRKRLauncher.isLaunchEntry(url) else {
+        guard isDirectory || KRKRLauncher.isLaunchEntry(url) || url.pathExtension.lowercased() == "exe" else {
             selection = nil
             errorMessage = LibraryFailure.invalidGameFolder.localizedDescription
             return

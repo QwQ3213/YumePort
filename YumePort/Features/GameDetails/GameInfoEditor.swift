@@ -26,17 +26,14 @@ struct GameInfoEditor: View {
 
     private var form: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Label("Edit Game", systemImage: "square.and.pencil")
-                .font(.system(size: 17, weight: .semibold))
-                .accessibilityAddTraits(.isHeader)
+            GlassDialogTitle(title: "Edit Game", icon: "square.and.pencil")
             VStack(alignment: .leading, spacing: 5) {
                 Text("Display Name")
                     .font(.subheadline.weight(.medium))
                 TextField("Display Name", text: $title, prompt: Text(originalTitle))
                     .textFieldStyle(.plain)
                     .padding(10)
-                    .background(YumePalette.surface.opacity(0.45), in: RoundedRectangle(cornerRadius: 9))
-                    .overlay { fieldBorder }
+                    .dialogField()
                     .accessibilityIdentifier("game-display-name")
                     .focused($editorFocused)
             }
@@ -48,8 +45,7 @@ struct GameInfoEditor: View {
                     .scrollContentBackground(.hidden)
                     .frame(height: 145)
                     .padding(6)
-                    .background(YumePalette.surface.opacity(0.45), in: RoundedRectangle(cornerRadius: 9))
-                    .overlay { fieldBorder }
+                    .dialogField()
                     .accessibilityLabel("Notes")
                     .accessibilityIdentifier("game-notes-editor")
             }
@@ -79,9 +75,4 @@ struct GameInfoEditor: View {
         }
     }
 
-    private var fieldBorder: some View {
-        RoundedRectangle(cornerRadius: 9)
-            .strokeBorder(YumePalette.secondary.opacity(0.25))
-            .allowsHitTesting(false)
-    }
 }
