@@ -2298,34 +2298,6 @@
         }
       }
     },
-    "Add Disc Image" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "添加光盘映像"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "加入光碟映像"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ディスクイメージを追加"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Добавить образ диска"
-          }
-        }
-      }
-    },
     "Add favorites from a game’s details, or show all games." : {
       "localizations" : {
         "zh-Hans" : {
@@ -2550,62 +2522,6 @@
         }
       }
     },
-    "Choose Hitode Runner" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择 Hitode 运行器"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選擇 Hitode 執行器"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode ランナーを選択"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выбрать runner Hitode"
-          }
-        }
-      }
-    },
-    "Choose Hitode Wine Distribution" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择 Hitode Wine 发行包"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選擇 Hitode Wine 發行包"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode Wine の配布先を選択"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выбрать дистрибутив Hitode Wine"
-          }
-        }
-      }
-    },
     "Choose Save Folder" : {
       "localizations" : {
         "zh-Hans" : {
@@ -2690,90 +2606,6 @@
         }
       }
     },
-    "Choose a folder containing KiriKiri or 32-bit Windows games." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请选择包含吉里吉里或 32 位 Windows 游戏的文件夹。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請選擇包含吉里吉里或 32 位元 Windows 遊戲的資料夾。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "吉里吉里または 32 ビット Windows ゲームが入っているフォルダを選択してください。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите папку с играми на KiriKiri или 32-разрядными играми для Windows."
-          }
-        }
-      }
-    },
-    "Choose a game folder, an XP3 archive, startup.tjs, or a Windows executable." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请选择游戏文件夹、XP3 归档、startup.tjs 或 Windows 可执行文件。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請選擇遊戲資料夾、XP3 封存、startup.tjs 或 Windows 執行檔。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ゲームフォルダ、XP3 アーカイブ、startup.tjs、または Windows 実行ファイルを選択してください。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите папку игры, архив XP3, startup.tjs или исполняемый файл Windows."
-          }
-        }
-      }
-    },
-    "Choose a valid 32-bit Windows game executable (.exe)." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请选择有效的 32 位 Windows 游戏可执行文件（.exe）。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請選擇有效的 32 位元 Windows 遊戲執行檔（.exe）。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有効な 32 ビットの Windows ゲーム実行ファイル（.exe）を選択してください。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите действительный 32-битный исполняемый файл игры для Windows (.exe)."
-          }
-        }
-      }
-    },
     "Choose an existing save folder." : {
       "localizations" : {
         "zh-Hans" : {
@@ -2802,34 +2634,6 @@
         }
       }
     },
-    "Choose the extracted Hitode Wine distribution folder." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请选择已解压的 Hitode Wine 发行包文件夹。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請選擇已解壓縮的 Hitode Wine 發行包資料夾。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "展開済みの Hitode Wine 配布フォルダを選択してください。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите папку распакованного дистрибутива Hitode Wine."
-          }
-        }
-      }
-    },
     "Choose the folder where this game keeps its saves." : {
       "localizations" : {
         "zh-Hans" : {
@@ -2854,90 +2658,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выберите папку, в которой эта игра хранит сохранения."
-          }
-        }
-      }
-    },
-    "Choose the game’s 32-bit EXE. Windows games use a separate Hitode runner on Apple silicon." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择游戏的 32 位 EXE。Apple 芯片上的 Windows 游戏需要独立的 Hitode 运行器。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請選擇遊戲的 32 位元 EXE。Apple 晶片上的 Windows 遊戲需要獨立的 Hitode 執行器。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ゲームの 32 ビット EXE を選択します。Windows ゲームは Apple シリコン上で別途 Hitode ランナーを使用します。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите 32-битный EXE игры. Для игр Windows на Apple silicon нужен отдельный runner Hitode."
-          }
-        }
-      }
-    },
-    "Choose the standalone Hitode adv-run executable or its ADV.app bundle." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请选择独立的 Hitode adv-run 可执行文件或 ADV.app。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請選擇獨立的 Hitode adv-run 執行檔或 ADV.app。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "単体版の Hitode adv-run 実行ファイル、または ADV.app を選択してください。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите отдельный исполняемый файл Hitode adv-run или пакет ADV.app."
-          }
-        }
-      }
-    },
-    "Choose up to four disc images." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最多选择四个光盘映像。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "最多選擇四個光碟映像。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ディスクイメージは最大 4 個まで選択できます。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите не более четырёх образов диска."
           }
         }
       }
@@ -2998,62 +2718,6 @@
         }
       }
     },
-    "Direct3D Shader Model 3" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Direct3D Shader Model 3"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Direct3D Shader Model 3"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Direct3D Shader Model 3"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Direct3D Shader Model 3"
-          }
-        }
-      }
-    },
-    "Disc Images" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "光盘映像"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "光碟映像"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ディスクイメージ"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Образы дисков"
-          }
-        }
-      }
-    },
     "Done" : {
       "localizations" : {
         "zh-Hans" : {
@@ -3078,62 +2742,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Готово"
-          }
-        }
-      }
-    },
-    "Enable Audio" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "启用音频"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "啟用音訊"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "音声を有効にする"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Включить звук"
-          }
-        }
-      }
-    },
-    "Enter a canvas width and height between 1 and 4096 pixels." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "画布宽度和高度须为 1 至 4096 像素。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "畫布寬度和高度須為 1 至 4096 像素。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "キャンバスの幅と高さは 1〜4096 ピクセルで指定してください。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Укажите ширину и высоту холста от 1 до 4096 пикселей."
           }
         }
       }
@@ -3246,146 +2854,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Достигнут лимит запросов GitHub. Повторите попытку позже."
-          }
-        }
-      }
-    },
-    "Hitode Runner" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode 运行器"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode 執行器"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode ランナー"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Runner Hitode"
-          }
-        }
-      }
-    },
-    "Hitode Runner Setup Guide" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode 运行器设置指南"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode 執行器設定指南"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode ランナー設定ガイド"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Руководство по настройке Hitode"
-          }
-        }
-      }
-    },
-    "Hitode Wine Distribution" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode Wine 发行包"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode Wine 發行包"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode Wine 配布フォルダ"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Дистрибутив Hitode Wine"
-          }
-        }
-      }
-    },
-    "Hitode runner setup is available on Apple silicon." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple 芯片 Mac 可设置 Hitode 运行器。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple 晶片 Mac 可設定 Hitode 執行器。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode ランナーは Apple シリコン搭載 Mac で設定できます。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Runner Hitode можно настроить на Mac с Apple silicon."
-          }
-        }
-      }
-    },
-    "Hitode supports only 32-bit x86 Windows games." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode 仅支持 32 位 x86 Windows 游戏。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode 僅支援 32 位元 x86 Windows 遊戲。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode が対応するのは 32 ビット x86 の Windows ゲームのみです。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode поддерживает только 32-битные игры Windows для x86."
           }
         }
       }
@@ -3554,62 +3022,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Уже в библиотеке"
-          }
-        }
-      }
-    },
-    "Initial Canvas Size" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "初始画布大小"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "初始畫布大小"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "初期キャンバスサイズ"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Начальный размер холста"
-          }
-        }
-      }
-    },
-    "Japanese (Shift JIS)" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "日语（Shift JIS）"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "日語（Shift JIS）"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "日本語（Shift JIS）"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Японский (Shift JIS)"
           }
         }
       }
@@ -4426,34 +3838,6 @@
         }
       }
     },
-    "Running Windows games with Hitode requires a Mac with Apple silicon." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用 Hitode 运行 Windows 游戏需要搭载 Apple 芯片的 Mac。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用 Hitode 執行 Windows 遊戲需要搭載 Apple 晶片的 Mac。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode で Windows ゲームを起動するには Apple シリコン搭載 Mac が必要です。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Для запуска игр Windows через Hitode нужен Mac с Apple silicon."
-          }
-        }
-      }
-    },
     "Save Backups" : {
       "localizations" : {
         "zh-Hans" : {
@@ -4594,62 +3978,6 @@
         }
       }
     },
-    "Set Up Hitode" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "设置 Hitode"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "設定 Hitode"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode を設定"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Настроить Hitode"
-          }
-        }
-      }
-    },
-    "Set up the Hitode runner and its Wine distribution in Settings to play Windows games." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请在设置中配置 Hitode 运行器及其 Wine 发行包，以启动 Windows 游戏。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請在設定中配置 Hitode 執行器及其 Wine 發行包，以啟動 Windows 遊戲。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windows ゲームを起動するには、設定で Hitode ランナーと Wine を設定してください。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Настройте runner Hitode и его дистрибутив Wine в настройках, чтобы запускать игры Windows."
-          }
-        }
-      }
-    },
     "Show All Games" : {
       "localizations" : {
         "zh-Hans" : {
@@ -4674,118 +4002,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Показать все игры"
-          }
-        }
-      }
-    },
-    "Show Windows Launch Report" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "显示 Windows 启动报告"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示 Windows 啟動報告"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windows 起動レポートを表示"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Показать отчёт о запуске Windows"
-          }
-        }
-      }
-    },
-    "Show Windows Runtime Log" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "显示 Windows 运行日志"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "顯示 Windows 執行記錄"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windows ランタイムログを表示"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Показать журнал среды Windows"
-          }
-        }
-      }
-    },
-    "Simplified Chinese (GBK)" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "简体中文（GBK）"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "簡體中文（GBK）"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "簡体字中国語（GBK）"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Китайский упрощённый (GBK)"
-          }
-        }
-      }
-    },
-    "Skip Startup Waits" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "跳过启动等待"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "略過啟動等待"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "起動時の待機を短縮"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сокращать ожидание при запуске"
           }
         }
       }
@@ -4874,62 +4090,6 @@
         }
       }
     },
-    "Text Encoding" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "文本编码"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "文字編碼"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "文字コード"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Кодировка текста"
-          }
-        }
-      }
-    },
-    "The Hitode runner exited with status %d. See the Windows runtime log in Settings." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode 运行器已退出，状态码为 %d。请在设置中查看 Windows 运行日志。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode 執行器已結束，狀態碼為 %d。請在設定中查看 Windows 執行記錄。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hitode ランナーがステータス %d で終了しました。設定で Windows ランタイムログを確認してください。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Runner Hitode завершился с кодом %d. Журнал среды Windows доступен в настройках."
-          }
-        }
-      }
-    },
     "The VNDB cover could not be downloaded." : {
       "localizations" : {
         "zh-Hans" : {
@@ -5014,34 +4174,6 @@
         }
       }
     },
-    "The disc image %@ or its companion file could not be read." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "无法读取光盘映像 %@ 或其配套文件。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無法讀取光碟映像 %@ 或其配套檔案。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ディスクイメージ %@ または関連ファイルを読み込めませんでした。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не удалось прочитать образ диска %@ или связанный с ним файл."
-          }
-        }
-      }
-    },
     "The save folder contains links or special files. Choose a folder with regular files and subfolders." : {
       "localizations" : {
         "zh-Hans" : {
@@ -5094,34 +4226,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Достигнут предел сканирования. Чтобы найти остальные игры, выберите папку с меньшим объёмом данных."
-          }
-        }
-      }
-    },
-    "This folder has several Windows executables. Choose the one that starts the game." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此文件夹包含多个 Windows 可执行文件。请选择启动游戏的文件。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此資料夾包含多個 Windows 執行檔。請選擇啟動遊戲的檔案。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "このフォルダに複数の Windows 実行ファイルがあります。ゲームを起動するファイルを選択してください。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В папке несколько файлов EXE. Выберите тот, который запускает игру."
           }
         }
       }
@@ -5210,34 +4314,6 @@
         }
       }
     },
-    "Traditional Chinese (Big5)" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "繁体中文（Big5）"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "繁體中文（Big5）"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "繁体字中国語（Big5）"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Китайский традиционный (Big5)"
-          }
-        }
-      }
-    },
     "Unlink Metadata" : {
       "localizations" : {
         "zh-Hans" : {
@@ -5290,34 +4366,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Доступно обновление"
-          }
-        }
-      }
-    },
-    "Use a separately built adv-run or ADV.app and the matching Hitode Wine distribution." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用独立构建的 adv-run 或 ADV.app，以及匹配的 Hitode Wine 发行包。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "使用獨立建置的 adv-run 或 ADV.app，以及相符的 Hitode Wine 發行包。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "別途ビルドした adv-run または ADV.app と、対応する Hitode Wine を使用してください。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Используйте отдельно собранный adv-run или ADV.app и совместимый дистрибутив Hitode Wine."
           }
         }
       }
@@ -5402,90 +4450,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Открыть выпуск на GitHub"
-          }
-        }
-      }
-    },
-    "Windows Game" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windows 游戏"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windows 遊戲"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windows ゲーム"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Игра Windows"
-          }
-        }
-      }
-    },
-    "Windows Launch Settings" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windows 启动设置"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windows 啟動設定"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windows 起動設定"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Настройки запуска Windows"
-          }
-        }
-      }
-    },
-    "Windows Runtime" : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windows 运行时"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windows 執行環境"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windows ランタイム"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Среда Windows"
           }
         }
       }
@@ -5738,6 +4702,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Секунды"
+          }
+        }
+      }
+    },
+    "Choose a folder containing KiriKiri games." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择包含吉里吉里游戏的文件夹。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇包含吉里吉里遊戲的資料夾。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "吉里吉里のゲームが入ったフォルダを選択してください。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите папку с играми KiriKiri."
           }
         }
       }

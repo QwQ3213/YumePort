@@ -72,27 +72,11 @@ struct GameSaveBackupsTests {
         #expect(try Data(contentsOf: existing) == Data([9]))
     }
 
-    @Test func protectsWineSystemFilesWhileAllowingDedicatedSaveFolders() async throws {
+    @Test func rejectsNestedLibraryFolders() async throws {
         let fixture = try Fixture()
         defer { fixture.remove() }
-        let prefix = fixture.storage.appendingPathComponent("Windows Games/\(fixture.gameID)/Prefix", isDirectory: true)
-        let drive = prefix.appendingPathComponent("drive_c", isDirectory: true)
-        let windows = drive.appendingPathComponent("windows/system32", isDirectory: true)
-        let commonFiles = drive.appendingPathComponent("Program Files/Common Files", isDirectory: true)
-        let saves = drive.appendingPathComponent("users/player/AppData/Roaming/Game/Saves", isDirectory: true)
-        try FileManager.default.createDirectory(at: windows, withIntermediateDirectories: true)
-        try FileManager.default.createDirectory(at: commonFiles, withIntermediateDirectories: true)
+        let saves = fixture.storage.appendingPathComponent("Nested/Saves", isDirectory: true)
         try FileManager.default.createDirectory(at: saves, withIntermediateDirectories: true)
-
-        let backups = GameSaveBackups(gameID: fixture.gameID, storageDirectory: fixture.storage, gameFolder: fixture.game,
-                                      managedGameData: prefix)
-        let backup = try await backups.backup(from: saves)
-        #expect(try await backups.list() == [backup])
-        for protected in [prefix, drive, windows, commonFiles] {
-            await #expect(throws: GameSaveBackupFailure.protectedFolder) {
-                try await backups.backup(from: protected)
-            }
-        }
         await #expect(throws: GameSaveBackupFailure.protectedFolder) {
             try await fixture.backups.backup(from: saves)
         }

@@ -1,10 +1,5 @@
 import Foundation
 
-enum GameBackend: String, Codable, Sendable {
-    case kirikiri
-    case hitode
-}
-
 struct Game: Identifiable, Codable, Equatable, Sendable {
     let id: UUID
     let title: String
@@ -16,14 +11,10 @@ struct Game: Identifiable, Codable, Equatable, Sendable {
     var customCoverPath: String?
     var customTitle: String?
     var notes: String?
-    var backend: GameBackend?
-    var hitodeSettings: HitodeGameSettings?
     var vndb: VNDBMetadata?
     var saveFolderPath: String?
     var favorite: Bool?
     var archivedFromLibrary: Bool?
-
-    var launchBackend: GameBackend { backend ?? .kirikiri }
 
     var isDemo: Bool { folderPath == nil }
     var displayTitle: String { customTitle ?? title }

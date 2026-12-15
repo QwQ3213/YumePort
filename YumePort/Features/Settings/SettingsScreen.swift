@@ -7,7 +7,6 @@ struct SettingsScreen: View {
     @Binding var appearance: AppAppearance
     let library: GameLibrary
     @State private var errorMessage: String?
-    @State private var configuringHitode = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 17) {
@@ -96,43 +95,12 @@ struct SettingsScreen: View {
                     }
                 }
             }
-            panel("Windows Runtime", icon: "desktopcomputer") {
-                if let runtime = library.document.hitodeRuntime {
-                    Text(runtime.runnerURL.path)
-                        .lineLimit(2)
-                        .truncationMode(.middle)
-                        .textSelection(.enabled)
-                        .help(runtime.runnerURL.path)
-                } else {
-                    Text("Hitode runner setup is available on Apple silicon.")
-                        .foregroundStyle(.secondary)
-                }
-                HStack {
-                    if HitodeRuntimeSelection.supportsHost {
-                        Button {
-                            configuringHitode = true
-                        } label: {
-                            Label("Set Up Hitode", systemImage: "gearshape")
-                        }
-                        .nativeAction()
-                    }
-                    if let log = library.lastHitodeRuntimeLog {
-                        Button {
-                            NSWorkspace.shared.activateFileViewerSelecting([log])
-                        } label: { Label("Show Windows Runtime Log", systemImage: "doc.text") }
-                        .nativeAction()
-                    }
-                }
-            }
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(25)
         .frame(width: 570)
         .background(YumePalette.window.opacity(0.90))
         .modifier(SettingsWindowMaterial())
-        .sheet(isPresented: $configuringHitode) {
-            HitodeRuntimeSetupScreen(library: library)
-        }
         .onExitCommand { errorMessage = nil }
         .glassModal(isPresented: errorMessage != nil) {
             GlassMessageDialog(message: errorMessage ?? "") { errorMessage = nil }

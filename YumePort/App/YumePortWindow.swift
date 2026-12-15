@@ -353,7 +353,7 @@ struct YumePortWindow: View {
             showImport(true)
             return
         }
-        if game.launchBackend == .kirikiri, library.runtimeURL == nil {
+        if library.runtimeURL == nil {
             RuntimeSelectionPanel.select(for: library) { result in
                 switch result {
                 case .success: play(game)
