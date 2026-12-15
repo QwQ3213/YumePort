@@ -3,18 +3,19 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct YumePortWindow: View {
+    @Environment(\.libraryAccent) private var accent
     let library: GameLibrary
 
     @Environment(\.locale) private var locale
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @FocusState private var searchFocused: Bool
     @AppStorage("libraryLayout") private var layout = LibraryLayout.featured
     @AppStorage("libraryOrder") private var order = LibraryOrder.imported
     @AppStorage("libraryFavoritesOnly") private var favoritesOnly = false
     @State private var selectedID: UUID?
     @State private var detailID: UUID?
     @State private var query = ""
+    @State private var searchExpanded = false
+
     @State private var importing = false
     @State private var editingGame = false
     @State private var showingStats = false
@@ -43,38 +44,25 @@ struct YumePortWindow: View {
         library.games.first { $0.id == detailID }
     }
 
-    private var toolbarOverArtwork: Bool {
-        !importing && (detail != nil || (layout != .grid && !filteredGames.isEmpty))
-    }
-
-    private var toolbarInk: Color { colorScheme == .dark ? .white : .black }
-    private var toolbarShade: Color { colorScheme == .dark ? .black : YumePalette.window }
-
     var body: some View {
-        ZStack(alignment: .top) {
+        GeometryReader { geometry in
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: filteredGames.isEmpty)
-                .overlay(alignment: .top) {
-                    if toolbarOverArtwork {
-                        LinearGradient(
-                            stops: [
-                                .init(color: toolbarShade.opacity(colorScheme == .dark ? 0.76 : 0.35), location: 0),
-                                .init(color: toolbarShade.opacity(colorScheme == .dark ? 0.48 : 0.12), location: 0.36),
-                                .init(color: .clear, location: 1)
-                            ],
-                            startPoint: .top, endPoint: .bottom
-                        )
-                        .frame(height: colorScheme == .dark ? 128 : 64)
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
+                .ignoresSafeArea(.container, edges: .top)
+                .toolbar {
+                    ToolbarItem(placement: .navigation) {
+                        libraryNavigation
                     }
+                    .withoutGroupBackground()
+                    if #available(macOS 26, *) {
+                        ToolbarSpacer(.flexible, placement: .automatic)
+                    }
+                    ToolbarItem(placement: .automatic) {
+                        libraryActions(searchWidth: min(320, max(120, geometry.size.width - 560)))
+                    }
+                    .withoutGroupBackground()
                 }
-                .ignoresSafeArea(.container, edges: .top)
-            toolbar
-                .padding(.top, 14)
-                .frame(maxHeight: .infinity, alignment: .top)
-                .ignoresSafeArea(.container, edges: .top)
         }
         .background(YumePalette.window)
         .foregroundStyle(.primary)
@@ -97,9 +85,8 @@ struct YumePortWindow: View {
                 showImport(false)
             } else if detail != nil {
                 showDetail(nil)
-            } else if !query.isEmpty {
-                query = ""
-                searchFocused = false
+            } else if searchExpanded || !query.isEmpty {
+                dismissSearch()
             }
         }
         .glassModal(isPresented: editingGame) {
@@ -134,7 +121,7 @@ struct YumePortWindow: View {
             let games = filteredGames
             if let selected = games.first(where: { $0.id == selectedID }) ?? games.first {
                 GameLibraryScreen(
-                    games: games, selected: selected, query: query, isSearchFocused: searchFocused,
+                    games: games, selected: selected, query: query, isSearchFocused: searchExpanded,
                     runningGameID: library.activeSession?.gameID,
                     layout: layout,
                     onSelect: { selectedID = $0.id },
@@ -177,16 +164,8 @@ struct YumePortWindow: View {
         .padding(.top, 48)
     }
 
-    private var toolbar: some View {
+    private var libraryNavigation: some View {
         HStack(spacing: 10) {
-            WindowControls()
-            Text("YumePort")
-                .font(.system(size: 14, weight: .bold))
-                .accessibilityHidden(true)
-            Rectangle()
-                .fill(toolbarInk.opacity(0.14))
-                .frame(width: 1, height: 13)
-                .accessibilityHidden(true)
             Button {
                 if importing {
                     showImport(false)
@@ -194,29 +173,44 @@ struct YumePortWindow: View {
                     showDetail(nil)
                 } else {
                     query = ""
-                    searchFocused = false
+                    searchExpanded = false
                     selectedID = library.games.first?.id
                 }
             } label: {
                 Label("Library", systemImage: detail == nil && !importing ? "books.vertical" : "chevron.left")
+                    .labelStyle(.titleAndIcon)
                     .font(.system(size: 13, weight: .semibold))
-                    .padding(.horizontal, 13)
+                    .padding(.horizontal, 8)
                     .frame(height: YumePalette.toolbarControlHeight)
+                    .fixedSize()
                     .contentShape(Capsule())
-                    .glassSurface(.capsule, interactive: true, style: YumePalette.controlGlass)
+                    .foregroundStyle(accent.ink)
+                    .toolbarHover()
             }
             .buttonStyle(.plain)
             .help(detail == nil && !importing ? "Go to First Game" : "Back to Library")
             .accessibilityIdentifier(detail == nil && !importing ? "show-library" : "back-to-library")
-            Spacer(minLength: 10)
             if detail == nil && !importing {
+                Divider().frame(height: 16)
                 layoutPicker
-                libraryOptions
-                searchField
+            }
+        }
+        .frame(height: YumePalette.toolbarControlHeight)
+    }
+
+    private func libraryActions(searchWidth: CGFloat) -> some View {
+        HStack(spacing: 10) {
+            if detail == nil && !importing {
+                HStack(spacing: 10) {
+                    libraryOptions
+                    LibrarySearchField(query: $query, searchExpanded: $searchExpanded)
+                        .frame(width: searchExpanded ? searchWidth : YumePalette.toolbarControlHeight)
+                }
+                .animation(reduceMotion ? nil : .smooth(duration: 0.26), value: searchExpanded)
             }
             if !importing {
                 Button { showImport(true) } label: {
-                    toolbarCircleIcon("plus")
+                    toolbarCircleIcon("plus", prominent: true)
                 }
                 .buttonStyle(.plain)
                 .keyboardShortcut("o", modifiers: .command)
@@ -226,25 +220,25 @@ struct YumePortWindow: View {
             }
 
             SettingsLink {
-                toolbarCircleIcon("slider.horizontal.3")
+                toolbarCircleIcon("gearshape")
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Settings")
             .accessibilityIdentifier("show-settings")
             .help("Settings")
         }
-        .padding(.leading, YumePalette.margin)
-        .padding(.trailing, YumePalette.margin)
         .frame(height: YumePalette.toolbarControlHeight)
     }
 
-    private func toolbarCircleIcon(_ name: String) -> some View {
+    private func toolbarCircleIcon(_ name: String, prominent: Bool = false) -> some View {
         let height = YumePalette.toolbarControlHeight
         return Image(systemName: name)
             .toolbarIconLabel()
             .frame(width: height, height: height)
             .contentShape(Circle())
-            .glassSurface(.circle, interactive: true, style: YumePalette.controlGlass)
+            .foregroundStyle(prominent ? accent.label : YumePalette.paper)
+            .background(prominent && accent != .untinted ? accent.fill : YumePalette.secondary.opacity(0.09), in: Circle())
+            .toolbarHover()
     }
 
     private var libraryOptions: some View {
@@ -259,7 +253,7 @@ struct YumePortWindow: View {
             Divider()
             Button("Play Statistics", systemImage: "chart.bar") { showingStats = true }
         } label: {
-            toolbarCircleIcon(favoritesOnly ? "star.fill" : "line.3.horizontal.decrease")
+            toolbarCircleIcon(favoritesOnly ? "star.fill" : "line.3.horizontal.decrease", prominent: favoritesOnly)
         }
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
@@ -269,7 +263,7 @@ struct YumePortWindow: View {
     }
 
     private var layoutPicker: some View {
-        let segmentWidth: CGFloat = 32
+        let segmentWidth: CGFloat = 36
         let height = YumePalette.toolbarControlHeight
         let selectedSegment = LibraryLayout.allCases.firstIndex(of: layout) ?? 0
 
@@ -281,12 +275,13 @@ struct YumePortWindow: View {
         .frame(width: segmentWidth * CGFloat(LibraryLayout.allCases.count), height: height)
         .background(alignment: .leading) {
             Capsule()
-                .fill(toolbarInk.opacity(colorScheme == .dark ? 0.21 : 0.12))
+                .fill(YumePalette.surface)
+                .shadow(color: .black.opacity(0.12), radius: 1, y: 1)
                 .frame(width: segmentWidth - 4, height: height - 6)
                 .offset(x: segmentWidth * CGFloat(selectedSegment) + 2)
                 .animation(reduceMotion ? nil : .spring(duration: 0.27, bounce: 0.1), value: layout)
         }
-        .glassSurface(.capsule, style: YumePalette.controlGlass)
+        .background(YumePalette.secondary.opacity(0.09), in: Capsule())
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Library Layout")
         .accessibilityIdentifier("library-layout")
@@ -298,9 +293,10 @@ struct YumePortWindow: View {
         } label: {
             Image(systemName: icon)
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(toolbarInk.opacity(layout == option ? 1 : 0.67))
+                .foregroundStyle(layout == option ? accent.ink : YumePalette.secondary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .contentShape(Rectangle())
+                .toolbarHover()
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(title))
@@ -308,42 +304,13 @@ struct YumePortWindow: View {
         .help(Text(title))
     }
 
-    private var searchField: some View {
-        HStack(spacing: 7) {
-            Image(systemName: "magnifyingglass")
-                .foregroundStyle(toolbarInk.opacity(0.62))
-                .accessibilityHidden(true)
-            TextField("Search Library", text: $query)
-                .textFieldStyle(.plain)
-                .focused($searchFocused)
-                .accessibilityIdentifier("library-search")
-            if !query.isEmpty {
-                Button {
-                    query = ""
-                    searchFocused = true
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(toolbarInk.opacity(0.62))
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Clear Search")
-            }
-        }
-        .font(.system(size: 12))
-        .padding(.horizontal, 11)
-        .frame(width: 181, height: YumePalette.toolbarControlHeight)
-        .glassSurface(.capsule, style: YumePalette.controlGlass)
-        .overlay {
-            Capsule()
-                .strokeBorder(toolbarInk.opacity(searchFocused ? 0.28 : 0), lineWidth: 1)
-                .allowsHitTesting(false)
-        }
-        .contentShape(Capsule())
-        .simultaneousGesture(TapGesture().onEnded { searchFocused = true })
+    private func dismissSearch() {
+        query = ""
+        searchExpanded = false
     }
 
     private func showDetail(_ game: Game?) {
-        searchFocused = false
+        searchExpanded = false
         if let game { selectedID = game.id }
         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.20)) {
             detailID = game?.id
@@ -351,7 +318,7 @@ struct YumePortWindow: View {
     }
 
     private func showImport(_ show: Bool) {
-        searchFocused = false
+        searchExpanded = false
         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.20)) {
             importing = show
         }
@@ -433,4 +400,127 @@ private enum LibraryOrder: String {
     case title
     case recent
     case playtime
+}
+
+// Observe only while expanded. Return the click unchanged so the target still receives it.
+private struct SearchClickObserver: NSViewRepresentable {
+    let onOutsideClick: () -> Void
+
+    func makeNSView(context: Context) -> ObserverView {
+        let view = ObserverView()
+        view.monitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak view] event in
+            guard let view, let window = view.window else { return event }
+            if event.window !== window || !view.bounds.contains(view.convert(event.locationInWindow, from: nil)) {
+                DispatchQueue.main.async { onOutsideClick() }
+            }
+            return event
+        }
+        return view
+    }
+
+    func updateNSView(_ view: ObserverView, context: Context) {}
+
+    static func dismantleNSView(_ view: ObserverView, coordinator: ()) {
+        if let monitor = view.monitor { NSEvent.removeMonitor(monitor) }
+    }
+
+    final class ObserverView: NSView {
+        var monitor: Any?
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+    }
+}
+
+private extension ToolbarContent {
+    @ToolbarContentBuilder
+    func withoutGroupBackground() -> some ToolbarContent {
+        if #available(macOS 26, *) {
+            sharedBackgroundVisibility(.hidden)
+        } else {
+            self
+        }
+    }
+}
+
+private struct LibrarySearchField: View {
+    @Binding var query: String
+    @Binding var searchExpanded: Bool
+    @Environment(\.libraryAccent) private var accent
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @FocusState private var searchFocused: Bool
+    @State private var searchHovered = false
+
+    var body: some View {
+        let height = YumePalette.toolbarControlHeight
+        return HStack(spacing: 0) {
+            Button {
+                if searchExpanded { searchFocused = true }
+                else { searchExpanded = true }
+            } label: {
+                Image(systemName: "magnifyingglass")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(searchFocused || searchHovered ? accent.ink : YumePalette.paper)
+                    .frame(width: height, height: height)
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .keyboardShortcut("f", modifiers: .command)
+            .accessibilityLabel("Search Library")
+            .accessibilityIdentifier("open-library-search")
+            .help("Search Library")
+            if searchExpanded {
+                TextField("Search Library", text: $query)
+                    .textFieldStyle(.plain)
+                    .focused($searchFocused)
+                    .onAppear { searchFocused = true }
+                    .onExitCommand {
+                        query = ""
+                        searchExpanded = false
+                    }
+                    .accessibilityIdentifier("library-search")
+                    .transition(.opacity)
+                if !query.isEmpty {
+                    Button {
+                        query = ""
+                        searchFocused = true
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(YumePalette.secondary)
+                            .frame(width: 24, height: height)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Clear Search")
+                }
+            }
+        }
+        .font(.system(size: 13))
+        .padding(.trailing, searchExpanded ? 8 : 0)
+        .frame(minWidth: searchExpanded ? 120 : height, maxWidth: searchExpanded ? 320 : height,
+               minHeight: height, maxHeight: height, alignment: .leading)
+        .clipShape(Capsule())
+        .background(YumePalette.secondary.opacity(searchHovered ? 0.16 : 0.09), in: Capsule())
+        .background(accent.ink.opacity(searchFocused ? 0.07 : 0), in: Capsule())
+        .overlay(alignment: .topTrailing) {
+            if !searchExpanded && !query.isEmpty {
+                Circle().fill(accent.ink).frame(width: 7, height: 7)
+                    .allowsHitTesting(false)
+            }
+        }
+        .overlay {
+            Capsule()
+                .strokeBorder(accent.ink.opacity(searchFocused ? 0.65 : searchHovered ? 0.25 : 0), lineWidth: 1)
+                .allowsHitTesting(false)
+        }
+        .scaleEffect(searchHovered && !searchExpanded && !reduceMotion ? 1.035 : 1)
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.16), value: searchHovered)
+        .onHover { searchHovered = $0 }
+        .background {
+            if searchExpanded {
+                SearchClickObserver { searchExpanded = false }
+            }
+        }
+        .onChange(of: searchFocused) { if !searchFocused { searchExpanded = false } }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in
+            searchExpanded = false
+        }
+    }
 }

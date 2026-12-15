@@ -8,19 +8,24 @@ struct GlassDialog<Content: View>: View {
         content()
             .padding(24)
             .frame(width: width)
-            .background(YumePalette.window.opacity(0.52), in: RoundedRectangle(cornerRadius: 24))
-            .glassSurface(.rect(cornerRadius: 24), style: YumePalette.panelGlass)
+            .background(YumePalette.window.opacity(0.88), in: RoundedRectangle(cornerRadius: 18))
+            .glassSurface(.rect(cornerRadius: 18), style: YumePalette.panelGlass)
             .accessibilityAddTraits(.isModal)
             .presentationBackground(.clear)
     }
 }
 
 struct GlassDialogTitle: View {
+    @Environment(\.libraryAccent) private var accent
     let title: LocalizedStringKey
     let icon: String
 
     var body: some View {
-        Label(title, systemImage: icon)
+        Label {
+            Text(title)
+        } icon: {
+            Image(systemName: icon).foregroundStyle(accent.ink)
+        }
             .font(.system(size: 17, weight: .semibold))
             .foregroundStyle(YumePalette.paper)
             .accessibilityAddTraits(.isHeader)
@@ -48,10 +53,16 @@ struct GlassMessageDialog: View {
 }
 
 extension View {
+    func groupedPanel() -> some View {
+        let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
+        return background(YumePalette.surface, in: shape)
+            .overlay { shape.strokeBorder(.primary.opacity(0.07)).allowsHitTesting(false) }
+    }
+
     func dialogField() -> some View {
         let shape = RoundedRectangle(cornerRadius: 9)
-        return background(YumePalette.surface.opacity(0.45), in: shape)
-            .overlay { shape.strokeBorder(YumePalette.secondary.opacity(0.25)).allowsHitTesting(false) }
+        return background(YumePalette.surface.opacity(0.86), in: shape)
+            .overlay { shape.strokeBorder(YumePalette.secondary.opacity(0.16)).allowsHitTesting(false) }
     }
 
     func glassModal<Dialog: View>(isPresented: Bool, @ViewBuilder dialog: @escaping () -> Dialog) -> some View {

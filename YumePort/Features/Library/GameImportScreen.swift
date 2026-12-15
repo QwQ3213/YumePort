@@ -3,6 +3,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct GameImportScreen: View {
+    @Environment(\.libraryAccent) private var accent
     let onImport: (URL) throws -> Void
     let importedEntries: () -> Set<URL>
     let onImportMultiple: ([URL]) -> [String]
@@ -50,7 +51,6 @@ struct GameImportScreen: View {
     }
 
     private var importPanel: some View {
-        let shape = RoundedRectangle(cornerRadius: 22)
         return VStack(spacing: 14) {
             dropTarget
             ViewThatFits(in: .horizontal) {
@@ -70,16 +70,16 @@ struct GameImportScreen: View {
             }
         }
         .padding(16)
-        .background(YumePalette.surface, in: shape)
-        .overlay { shape.strokeBorder(Color.primary.opacity(0.09)).allowsHitTesting(false) }
+        .groupedPanel()
     }
 
     private func instruction(_ title: LocalizedStringKey, icon: String, text: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: icon)
                 .font(.system(size: 15, weight: .medium))
-                .frame(width: 20)
-                .foregroundStyle(.secondary)
+                .frame(width: 30, height: 30)
+                .foregroundStyle(accent.ink)
+                .background(accent.ink.opacity(0.10), in: RoundedRectangle(cornerRadius: 8))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.headline)
@@ -92,11 +92,11 @@ struct GameImportScreen: View {
     }
 
     private var dropTarget: some View {
-        let shape = RoundedRectangle(cornerRadius: 14)
+        let shape = RoundedRectangle(cornerRadius: 10)
         return VStack(spacing: 10) {
             Image(systemName: selection == nil ? "tray.and.arrow.down" : "checkmark.circle")
                 .font(.system(size: 27, weight: .regular))
-                .foregroundStyle(isDropTargeted ? Color.accentColor : .secondary)
+                .foregroundStyle(accent.ink)
                 .accessibilityHidden(true)
             if let selection {
                 Text(selection.lastPathComponent)
@@ -129,10 +129,10 @@ struct GameImportScreen: View {
         .multilineTextAlignment(.center)
         .padding(20)
         .frame(maxWidth: .infinity, minHeight: 192)
-        .background(isDropTargeted ? Color.accentColor.opacity(0.10) : YumePalette.window.opacity(0.72), in: shape)
+        .background(isDropTargeted ? accent.ink.opacity(0.10) : YumePalette.window.opacity(0.72), in: shape)
         .overlay {
             shape.strokeBorder(
-                isDropTargeted ? Color.accentColor : Color.primary.opacity(0.16),
+                isDropTargeted ? accent.ink : accent.ink.opacity(0.32),
                 style: StrokeStyle(lineWidth: 1, dash: [4, 4])
             )
                 .allowsHitTesting(false)

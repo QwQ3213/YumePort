@@ -2,6 +2,7 @@ import AppKit
 import SwiftUI
 
 struct SettingsScreen: View {
+    @Binding var accent: LibraryAccent
     @Binding var language: AppLanguage
     @Binding var appearance: AppAppearance
     let library: GameLibrary
@@ -23,6 +24,10 @@ struct SettingsScreen: View {
                     GridRow {
                         Text("Appearance")
                         appearanceRow
+                    }
+                    GridRow {
+                        Text("Accent Color")
+                        accentRow
                     }
                     if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
                         GridRow {
@@ -123,10 +128,7 @@ struct SettingsScreen: View {
         .fixedSize(horizontal: false, vertical: true)
         .padding(25)
         .frame(width: 570)
-        .background(alignment: .topTrailing) {
-            RadialGradient(colors: [YumePalette.ambient.opacity(0.70), YumePalette.window.opacity(0.32)],
-                           center: .topTrailing, startRadius: 5, endRadius: 500)
-        }
+        .background(YumePalette.window.opacity(0.90))
         .modifier(SettingsWindowMaterial())
         .sheet(isPresented: $configuringHitode) {
             HitodeRuntimeSetupScreen(library: library)
@@ -148,6 +150,43 @@ struct SettingsScreen: View {
         .accessibilityIdentifier("application-language")
     }
 
+    private var accentRow: some View {
+        HStack(spacing: 6) {
+            ForEach(LibraryAccent.allCases, id: \.self) { option in
+                Button {
+                    accent = option
+                } label: {
+                    Circle()
+                        .fill(option.fill)
+                        .overlay { Circle().strokeBorder(.black.opacity(0.15), lineWidth: 0.75) }
+                        .frame(width: 20, height: 20)
+                        .overlay {
+                            if option == .untinted {
+                                Image(systemName: "circle.slash")
+                                    .font(.system(size: 19, weight: .regular))
+                                    .foregroundStyle(.secondary)
+                            } else if accent == option {
+                                Image(systemName: "checkmark")
+                                    .font(.system(size: 10, weight: .bold))
+                                    .foregroundStyle(option.label)
+                            }
+                        }
+                        .padding(3)
+                        .overlay { Circle().strokeBorder(accent == option ? option.ink : .clear, lineWidth: 1.5) }
+                        .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .toolbarHover()
+                .accessibilityLabel(Text(option.title))
+                .accessibilityAddTraits(accent == option ? .isSelected : [])
+                .help(Text(option.title))
+            }
+        }
+        .fixedSize(horizontal: true, vertical: false)
+        .accessibilityElement(children: .contain)
+        .accessibilityValue(Text(accent.title))
+    }
+
     private var appearanceRow: some View {
         Picker("Appearance", selection: $appearance) {
             ForEach(AppAppearance.allCases) { option in
@@ -163,14 +202,18 @@ struct SettingsScreen: View {
         _ title: LocalizedStringKey, icon: String, @ViewBuilder content: () -> Content
     ) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label(title, systemImage: icon)
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: icon).foregroundStyle(accent.ink)
+            }
                 .font(.headline)
                 .foregroundStyle(YumePalette.paper)
             content()
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(16)
-        .glassSurface(.rect(cornerRadius: 18), style: YumePalette.panelGlass)
+        .groupedPanel()
     }
 }
 
