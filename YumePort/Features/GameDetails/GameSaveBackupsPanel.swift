@@ -12,13 +12,13 @@ struct GameSaveBackupsPanel: View {
     @State private var busy = false
     @State private var errorMessage: String?
 
-    init(gameID: UUID, configuredFolder: URL?, gameFolder: URL?, storageDirectory: URL, managedGameData: URL? = nil,
+    init(gameID: UUID, configuredFolder: URL?, gameFolder: URL?, storageDirectory: URL,
          onChooseFolder: @escaping (URL) throws -> Void, onDismiss: @escaping () -> Void) {
         self.onChooseFolder = onChooseFolder
         self.onDismiss = onDismiss
         _saveFolder = State(initialValue: configuredFolder)
         _backups = State(initialValue: GameSaveBackups(gameID: gameID, storageDirectory: storageDirectory,
-                                                      gameFolder: gameFolder, managedGameData: managedGameData))
+                                                      gameFolder: gameFolder))
     }
 
     var body: some View {
@@ -89,8 +89,7 @@ struct GameSaveBackupsPanel: View {
             Button {
                 chooseFolder(title: "Choose Save Folder") { selection in
                     let checked = try GameSaveBackups.validateFolder(selection, storageDirectory: backups.storageDirectory,
-                                                                    gameFolder: backups.gameFolder,
-                                                                    managedGameData: backups.managedGameData)
+                                                                    gameFolder: backups.gameFolder)
                     try onChooseFolder(checked)
                     saveFolder = checked
                 }

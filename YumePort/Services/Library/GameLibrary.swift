@@ -8,8 +8,6 @@ enum LibraryFailure: LocalizedError {
     case invalidRuntime
     case gameAlreadyRunning
     case invalidCover
-    case chooseWindowsExecutable
-    case missingHitodeRuntime
     case gameEntryAlreadyImported
 
     var errorDescription: String? {
@@ -17,7 +15,7 @@ enum LibraryFailure: LocalizedError {
         case .missingGameFolder:
             AppLanguage.text("The game folder could not be found. Check that the drive is connected and the folder has not moved.")
         case .invalidGameFolder:
-            AppLanguage.text("Choose a game folder, an XP3 archive, startup.tjs, or a Windows executable.")
+            AppLanguage.text("Choose a game folder, an XP3 archive, or startup.tjs.")
         case .missingGameEntry:
             AppLanguage.text("The selected game entry could not be found. Check the game folder for missing files.")
         case .invalidRuntime:
@@ -26,10 +24,6 @@ enum LibraryFailure: LocalizedError {
             AppLanguage.text("A game is already running.")
         case .invalidCover:
             AppLanguage.text("The selected file could not be opened as a cover image.")
-        case .chooseWindowsExecutable:
-            AppLanguage.text("This folder has several Windows executables. Choose the one that starts the game.")
-        case .missingHitodeRuntime:
-            AppLanguage.text("Set up the Hitode runner and its Wine distribution in Settings to play Windows games.")
         case .gameEntryAlreadyImported:
             AppLanguage.text("This game entry already belongs to another library item.")
         }
@@ -100,30 +94,11 @@ final class GameLibrary {
         FileManager.default.fileExists(atPath: runtimeLog.path) ? runtimeLog : nil
     }
 
-    var lastHitodeRuntimeLog: URL? { readableFile(at: logURL(for: .hitode)) }
-
     var saveBackupStorage: URL { storage.directory }
 
-    func setHitodeRuntime(runner: URL, wine: URL) throws {
-        var changed = document
-        changed.hitodeRuntime = try HitodeRuntimeSelection(runner: runner, wine: wine)
-        try replaceDocument(changed)
-    }
-
-    func updateHitodeSettings(_ settings: HitodeGameSettings, for game: Game) throws {
-        try HitodeLauncher.validate(settings)
-        try editGame(game) { $0.hitodeSettings = settings }
-    }
-
     func setSaveFolder(_ folder: URL, for game: Game) throws {
-        let valid = try GameSaveBackups.validateFolder(folder, storageDirectory: storage.directory, gameFolder: game.folderURL,
-                                                       managedGameData: managedSaveRoot(for: game))
+        let valid = try GameSaveBackups.validateFolder(folder, storageDirectory: storage.directory, gameFolder: game.folderURL)
         try editGame(game) { $0.saveFolderPath = valid.path }
-    }
-
-    func managedSaveRoot(for game: Game) -> URL? {
-        guard game.launchBackend == .hitode else { return nil }
-        return hitodeDirectory(for: game).appendingPathComponent("Prefix", isDirectory: true)
     }
 
     func toggleFavorite(_ game: Game) throws {
@@ -138,10 +113,6 @@ final class GameLibrary {
     func lastPlayed(for game: Game) -> Date? {
         if let activeSession, activeSession.gameID == game.id { return activeSession.startedAt }
         return document.sessions.lazy.filter { $0.gameID == game.id }.map(\.startedAt).max()
-    }
-
-    func hitodeReport(for game: Game) -> URL? {
-        readableFile(at: hitodeDirectory(for: game).appendingPathComponent("Report.json"))
     }
 
     func importedEntries() -> Set<URL> {
@@ -160,36 +131,19 @@ final class GameLibrary {
         let item = location.standardizedFileURL.resolvingSymlinksInPath()
         let values = try item.resourceValues(forKeys: [.isDirectoryKey, .isRegularFileKey])
         let isDirectory = values.isDirectory == true
-        let isWindowsFile = item.pathExtension.lowercased() == "exe"
-        guard isDirectory || (values.isRegularFile == true && (isWindowsFile || KRKRLauncher.isLaunchEntry(item))) else {
+        guard isDirectory || (values.isRegularFile == true && KRKRLauncher.isLaunchEntry(item)) else {
             throw LibraryFailure.invalidGameFolder
         }
 
         let folder = isDirectory ? item : item.deletingLastPathComponent()
         let files = try regularFiles(in: folder)
         let inferredKiriKiri = KRKRLauncher.launchEntry(in: files)
-        let backend: GameBackend
-        let entry: URL
-        if isWindowsFile && !isDirectory {
-            try HitodeLauncher.validateLaunchEntry(item)
-            entry = item
-            backend = .hitode
-        } else if !isDirectory {
-            entry = item
-            backend = .kirikiri
-        } else if let inferredKiriKiri {
-            entry = inferredKiriKiri
-            backend = .kirikiri
-        } else {
-            let candidates = files.filter(HitodeLauncher.isLaunchEntry)
-            guard candidates.count <= 1 else { throw LibraryFailure.chooseWindowsExecutable }
-            guard let candidate = candidates.first else { throw LibraryFailure.invalidGameFolder }
-            entry = candidate
-            backend = .hitode
+        guard let entry = isDirectory ? inferredKiriKiri : item else {
+            throw LibraryFailure.invalidGameFolder
         }
 
         if let index = document.games.firstIndex(where: {
-            $0.folderPath == folder.path && $0.launchBackend == backend &&
+            $0.folderPath == folder.path &&
                 ($0.entryName ?? inferredKiriKiri?.lastPathComponent) == entry.lastPathComponent
         }) {
             var changed = document
@@ -201,10 +155,9 @@ final class GameLibrary {
 
         let title = isDirectory || entry == inferredKiriKiri
             ? folder.lastPathComponent : entry.deletingPathExtension().lastPathComponent
-        let entryName = isDirectory && backend == .kirikiri ? nil : entry.lastPathComponent
+        let entryName = isDirectory ? nil : entry.lastPathComponent
         let game = Game(id: UUID(), title: title, folderPath: folder.path, coverName: GameCover.find(in: files),
-                        demoArtwork: nil, demoSeconds: nil, entryName: entryName,
-                        backend: backend == .hitode ? backend : nil)
+                        demoArtwork: nil, demoSeconds: nil, entryName: entryName)
         var changed = document
         changed.games.append(game)
         try replaceDocument(changed)
@@ -218,7 +171,7 @@ final class GameLibrary {
         let entry = try launchEntry(for: game, in: files)
         let inferred = KRKRLauncher.launchEntry(in: files)
         guard !document.games.contains(where: {
-            $0.id != game.id && $0.folderPath == folder.path && $0.launchBackend == game.launchBackend &&
+            $0.id != game.id && $0.folderPath == folder.path &&
                 ($0.entryName ?? inferred?.lastPathComponent) == entry.lastPathComponent
         }) else {
             throw LibraryFailure.gameEntryAlreadyImported
@@ -335,35 +288,13 @@ final class GameLibrary {
         let entry = try launchEntry(for: game, in: regularFiles(in: folder))
 
         let session = ActivePlaySession(gameID: game.id)
-        let executable: URL
-        let arguments: [String]
-        let coverCapture: URL?
-        switch game.launchBackend {
-        case .kirikiri:
-            guard let runtimeURL else { throw LibraryFailure.invalidRuntime }
-            executable = runtimeURL
-            coverCapture = runtimeURL == builtInRuntimeURL && game.coverURL == nil
-                ? FileManager.default.temporaryDirectory.appendingPathComponent("YumePort-Cover-\(session.id).png")
-                : nil
-            arguments = KRKRLauncher.arguments(for: entry, in: folder, coverCapture: coverCapture)
-        case .hitode:
-            guard HitodeRuntimeSelection.supportsHost else { throw HitodeFailure.appleSiliconRequired }
-            guard let runtime = document.hitodeRuntime else { throw LibraryFailure.missingHitodeRuntime }
-            executable = runtime.runnerURL
-            coverCapture = nil
-            let directory = hitodeDirectory(for: game)
-            let data = directory.appendingPathComponent("Data", isDirectory: true)
-            let report = directory.appendingPathComponent("Report.json")
-            try FileManager.default.createDirectory(at: data, withIntermediateDirectories: true)
-            arguments = try HitodeLauncher.arguments(for: entry, runtime: runtime, settings: game.hitodeSettings ?? .init(),
-                                                     dataDirectory: data, report: report)
-            if FileManager.default.fileExists(atPath: report.path) {
-                try FileManager.default.removeItem(at: report)
-            }
-        }
-
-        try launcher.launch(executable: executable, gameFolder: folder, arguments: arguments,
-                            logURL: logURL(for: game.launchBackend)) { [weak self] exit in
+        guard let runtimeURL else { throw LibraryFailure.invalidRuntime }
+        let coverCapture = runtimeURL == builtInRuntimeURL && game.coverURL == nil
+            ? FileManager.default.temporaryDirectory.appendingPathComponent("YumePort-Cover-\(session.id).png")
+            : nil
+        let arguments = KRKRLauncher.arguments(for: entry, in: folder, coverCapture: coverCapture)
+        try launcher.launch(executable: runtimeURL, gameFolder: folder, arguments: arguments,
+                            logURL: runtimeLog) { [weak self] exit in
             defer {
                 if let coverCapture { try? FileManager.default.removeItem(at: coverCapture) }
             }
@@ -372,9 +303,7 @@ final class GameLibrary {
             let elapsed = exit.uptime - session.startUptime
             self.saveSession(session.record(seconds: elapsed))
             if exit.status != 0 {
-                self.errorMessage = game.launchBackend == .hitode
-                    ? AppLanguage.text("The Hitode runner exited with status \(exit.status). See the Windows runtime log in Settings.")
-                    : AppLanguage.text("The KiriKiri runtime exited with status \(exit.status). See the runtime log in Settings.")
+                self.errorMessage = AppLanguage.text("The KiriKiri runtime exited with status \(exit.status). See the runtime log in Settings.")
             } else if let coverCapture,
                       FileManager.default.isReadableFile(atPath: coverCapture.path),
                       let currentGame = self.document.games.first(where: { $0.id == game.id }),
@@ -385,22 +314,6 @@ final class GameLibrary {
         activeSession = session
     }
 
-    private func logURL(for backend: GameBackend) -> URL {
-        switch backend {
-        case .kirikiri: runtimeLog
-        case .hitode: storage.directory.appendingPathComponent("Logs", isDirectory: true).appendingPathComponent("Hitode.log")
-        }
-    }
-
-    private func hitodeDirectory(for game: Game) -> URL {
-        storage.directory.appendingPathComponent("Windows Games", isDirectory: true)
-            .appendingPathComponent(game.id.uuidString, isDirectory: true)
-    }
-
-    private func readableFile(at url: URL) -> URL? {
-        FileManager.default.isReadableFile(atPath: url.path) ? url : nil
-    }
-
     private func launchEntry(for game: Game, in files: [URL]) throws -> URL {
         let entry: URL?
         if let name = game.entryName {
@@ -408,8 +321,7 @@ final class GameLibrary {
         } else {
             entry = KRKRLauncher.launchEntry(in: files)
         }
-        guard let entry else { throw LibraryFailure.missingGameEntry }
-        if game.launchBackend == .hitode { try HitodeLauncher.validateLaunchEntry(entry) }
+        guard let entry, KRKRLauncher.isLaunchEntry(entry) else { throw LibraryFailure.missingGameEntry }
         return entry
     }
 

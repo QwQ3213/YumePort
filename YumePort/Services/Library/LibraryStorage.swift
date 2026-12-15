@@ -4,7 +4,6 @@ struct LibraryDocument: Codable, Equatable {
     var games: [Game] = []
     var sessions: [PlaySession] = []
     var runtimePath: String?
-    var hitodeRuntime: HitodeRuntimeSelection?
 
     func playtime(for gameID: UUID, excluding sessionID: UUID? = nil) -> TimeInterval {
         sessions.reduce(0) { total, session in
@@ -39,7 +38,25 @@ struct LibraryStorage {
 
     func load() throws -> LibraryDocument {
         do {
-            return try JSONDecoder().decode(LibraryDocument.self, from: Data(contentsOf: documentURL))
+            let data = try Data(contentsOf: documentURL)
+            let decoder = JSONDecoder()
+            struct Index: Decodable {
+                struct Entry: Decodable { let backend: String? }
+                let games: [Entry]
+            }
+            let entries = try decoder.decode(Index.self, from: data).games
+            var document = try decoder.decode(LibraryDocument.self, from: data)
+            // Keep an exact local copy before saving a library from a multi-engine build.
+            if entries.contains(where: { $0.backend != nil }) {
+                let backup = directory.appendingPathComponent("library-before-krkr-only.json")
+                if !FileManager.default.fileExists(atPath: backup.path) {
+                    try data.write(to: backup, options: .withoutOverwriting)
+                }
+                document.games = zip(document.games, entries).compactMap { game, entry in
+                    entry.backend == nil || entry.backend == "kirikiri" ? game : nil
+                }
+            }
+            return document
         } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
             return LibraryDocument()
         }

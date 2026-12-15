@@ -40,13 +40,11 @@ actor GameSaveBackups {
     let gameID: UUID
     let storageDirectory: URL
     let gameFolder: URL?
-    let managedGameData: URL?
 
-    init(gameID: UUID, storageDirectory: URL, gameFolder: URL?, managedGameData: URL? = nil) {
+    init(gameID: UUID, storageDirectory: URL, gameFolder: URL?) {
         self.gameID = gameID
         self.storageDirectory = storageDirectory
         self.gameFolder = gameFolder
-        self.managedGameData = managedGameData
     }
 
     private var backupDirectory: URL {
@@ -54,8 +52,7 @@ actor GameSaveBackups {
             .appendingPathComponent(gameID.uuidString, isDirectory: true)
     }
 
-    static func validateFolder(_ folder: URL, storageDirectory: URL, gameFolder: URL? = nil,
-                               managedGameData: URL? = nil) throws -> URL {
+    static func validateFolder(_ folder: URL, storageDirectory: URL, gameFolder: URL? = nil) throws -> URL {
         guard folder.isFileURL else { throw GameSaveBackupFailure.invalidFolder }
         let selection = folder.standardizedFileURL
         let values = try? selection.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey, .isVolumeKey])
@@ -65,9 +62,8 @@ actor GameSaveBackups {
         let resolved = selection.resolvingSymlinksInPath()
         let storage = storageDirectory.standardizedFileURL.resolvingSymlinksInPath()
         let game = gameFolder?.standardizedFileURL.resolvingSymlinksInPath()
-        let isManagedSave = managedGameData.map { containsManagedSave(resolved, in: $0, under: storage) } ?? false
         guard values?.isVolume != true, !isCommonFolder(resolved),
-              !contains(resolved, storage), !contains(storage, resolved) || isManagedSave,
+              !contains(resolved, storage), !contains(storage, resolved),
               game.map({ !contains(resolved, $0) }) ?? true else {
             throw GameSaveBackupFailure.protectedFolder
         }
@@ -129,8 +125,7 @@ actor GameSaveBackups {
     }
 
     private func checked(_ folder: URL) throws -> URL {
-        try Self.validateFolder(folder, storageDirectory: storageDirectory, gameFolder: gameFolder,
-                                managedGameData: managedGameData)
+        try Self.validateFolder(folder, storageDirectory: storageDirectory, gameFolder: gameFolder)
     }
 
     private static func contains(_ parent: URL, _ child: URL) -> Bool {
@@ -153,20 +148,6 @@ actor GameSaveBackups {
             let root = candidate.standardizedFileURL.resolvingSymlinksInPath()
             return contains(directory, root) && contains(root, directory)
         }
-    }
-
-    private static func containsManagedSave(_ candidate: URL, in root: URL, under storage: URL) -> Bool {
-        let prefix = root.standardizedFileURL.resolvingSymlinksInPath()
-        guard contains(storage, prefix), !contains(prefix, storage), contains(prefix, candidate) else { return false }
-        let relative = candidate.pathComponents.dropFirst(prefix.pathComponents.count).map { $0.lowercased() }
-        guard relative.count >= 2, relative[0] == "drive_c", relative[1] != "windows" else { return false }
-        let sharedFolders = ["users", "program files", "program files (x86)", "programdata"]
-        if relative[1] == "users" { return relative.count >= 4 }
-        if relative.count >= 3, ["program files", "program files (x86)"].contains(relative[1]),
-           ["common files", "microsoft shared", "internet explorer", "windows media player", "windows nt"].contains(relative[2]) {
-            return false
-        }
-        return relative.count >= 3 || !sharedFolders.contains(relative[1])
     }
 
     private func folderForBackup(_ id: UUID) -> URL {

@@ -172,7 +172,6 @@ struct GameLibraryTests {
         #expect(moved.displayTitle == "Title")
         #expect(moved.notes == "Notes")
         #expect(moved.favorite == true)
-        #expect(moved.launchBackend == .kirikiri)
         #expect(moved.saveFolderPath == relocation.appendingPathComponent("Saves").path)
         #expect(library.importedEntries() == [relocation.appendingPathComponent("startup.tjs")])
 
@@ -186,6 +185,28 @@ struct GameLibraryTests {
         let restored = try reopened.add(location: relocation)
         #expect(restored == moved)
         #expect(reopened.games.count == 1)
+    }
+
+    @Test func preservesOriginalMixedLibraryAndRejectsUnsupportedEntries() throws {
+        let fixture = try Fixture()
+        defer { fixture.remove() }
+        let library = GameLibrary(storage: fixture.storage)
+        let game = try library.add(location: fixture.game)
+        let other = fixture.game.appendingPathComponent("other.exe")
+        try Data().write(to: other)
+        #expect(throws: LibraryFailure.self) { try library.add(location: other) }
+        let file = fixture.storage.directory.appendingPathComponent("library.json")
+        var json = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+        var entries = try #require(json["games"] as? [[String: Any]])
+        entries.append(["id": UUID().uuidString, "title": "Other", "backend": "unknown", "entryName": "other.exe"])
+        json["games"] = entries
+        let original = try JSONSerialization.data(withJSONObject: json)
+        try original.write(to: file)
+        let reopened = GameLibrary(storage: fixture.storage)
+        #expect(reopened.games == [game])
+        try reopened.toggleFavorite(game)
+        let backup = fixture.storage.directory.appendingPathComponent("library-before-krkr-only.json")
+        #expect(try Data(contentsOf: backup) == original)
     }
 
     @Test func translatesApplicationStringsInAllFiveLanguages() {

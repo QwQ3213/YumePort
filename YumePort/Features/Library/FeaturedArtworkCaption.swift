@@ -21,7 +21,7 @@ struct FeaturedArtworkCaption: View {
 
         VStack(alignment: .leading, spacing: 14) {
             if !game.isDemo {
-                Label(game.launchBackend == .hitode ? "Windows Game" : "KiriKiri", systemImage: "gamecontroller")
+                Label("KiriKiri", systemImage: "gamecontroller")
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(badgeInk.color)
                     .shadow(color: badgeInk.shadow, radius: 2)

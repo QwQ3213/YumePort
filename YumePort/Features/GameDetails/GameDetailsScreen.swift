@@ -12,7 +12,6 @@ struct GameDetailsScreen: View {
     @State private var captionHeight: CGFloat = 0
     @State private var showSaves = false
     @State private var showVNDB = false
-    @State private var showLaunchSettings = false
     @State private var removeConfirmation = false
 
     private var running: Bool { library.activeSession?.gameID == game.id }
@@ -23,7 +22,7 @@ struct GameDetailsScreen: View {
                 FeaturedGameArtwork(game: game, captionHeight: captionHeight)
                 VStack(alignment: .leading, spacing: 22) {
                     VStack(alignment: .leading, spacing: 12) {
-                        Label(game.isDemo ? "Sample Game" : game.launchBackend == .hitode ? "Windows Game" : "KiriKiri", systemImage: "gamecontroller")
+                        Label(game.isDemo ? "Sample Game" : "KiriKiri", systemImage: "gamecontroller")
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(YumePalette.accent(for: game))
                         FeaturedGameTitle(
@@ -71,15 +70,11 @@ struct GameDetailsScreen: View {
             GameSaveBackupsPanel(gameID: game.id,
                                  configuredFolder: game.saveFolderPath.map { URL(fileURLWithPath: $0, isDirectory: true) },
                                  gameFolder: game.folderURL, storageDirectory: library.saveBackupStorage,
-                                 managedGameData: library.managedSaveRoot(for: game),
                                  onChooseFolder: { try library.setSaveFolder($0, for: game) },
                                  onDismiss: { showSaves = false })
         }
         .sheet(isPresented: $showVNDB) {
             VNDBEditor(game: game, library: library)
-        }
-        .sheet(isPresented: $showLaunchSettings) {
-            HitodeGameSettingsScreen(game: game, library: library)
         }
         .confirmationDialog("Remove from Library?", isPresented: $removeConfirmation) {
             Button("Remove from Library", role: .destructive) { update { try library.removeFromLibrary(game) } }
@@ -132,20 +127,6 @@ struct GameDetailsScreen: View {
                 Label("Save Backups", systemImage: "externaldrive")
             }
             .disabled(library.activeSession != nil)
-            if game.launchBackend == .hitode {
-                Button {
-                    showLaunchSettings = true
-                } label: {
-                    Label("Windows Launch Settings", systemImage: "slider.horizontal.3")
-                }
-                if let report = library.hitodeReport(for: game) {
-                    Button {
-                        NSWorkspace.shared.activateFileViewerSelecting([report])
-                    } label: {
-                        Label("Show Windows Launch Report", systemImage: "doc.text.magnifyingglass")
-                    }
-                }
-            }
             Button(action: chooseNewFolder) {
                 Label("Relink Game Folder", systemImage: "folder.badge.plus")
             }

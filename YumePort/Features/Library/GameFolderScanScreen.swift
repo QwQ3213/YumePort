@@ -78,7 +78,7 @@ struct GameFolderScanScreen: View {
         }
         if result.candidates.isEmpty {
             ContentUnavailableView("No Games Found", systemImage: "magnifyingglass",
-                                   description: Text("Choose a folder containing KiriKiri or 32-bit Windows games."))
+                                   description: Text("Choose a folder containing KiriKiri games."))
                 .frame(minHeight: 205)
         } else {
             ScrollView {
@@ -112,7 +112,7 @@ struct GameFolderScanScreen: View {
                         .truncationMode(.middle)
                 }
                 Spacer()
-                Text(exists ? "In Library" : candidate.engine == .kirikiri ? "KiriKiri" : "Windows Game")
+                Text(exists ? "In Library" : "KiriKiri")
                     .font(.caption)
                     .foregroundStyle(YumePalette.secondary)
             }
@@ -133,7 +133,7 @@ struct GameFolderScanScreen: View {
             }
             guard !Task.isCancelled else { return }
             result = scanned
-            selected = Set(scanned.candidates.filter { $0.recommended && !existingEntries.contains($0.entry) }.map(\.entry))
+            selected = Set(scanned.candidates.filter { !existingEntries.contains($0.entry) }.map(\.entry))
         } catch {
             if !Task.isCancelled { errors = [error.localizedDescription] }
         }
