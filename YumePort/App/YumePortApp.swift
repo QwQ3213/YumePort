@@ -19,7 +19,7 @@ struct YumePortApp: App {
                     library.checkpointPlaytime()
                 }
         }
-        .windowStyle(.hiddenTitleBar)
+        .windowToolbarStyle(.unified(showsTitle: false))
         .windowResizability(.contentMinSize)
         .defaultSize(width: 1240, height: 710)
         .defaultPosition(.center)
