@@ -16,6 +16,7 @@ struct YumePortWindow: View {
     @State private var query = ""
     @State private var searchExpanded = false
 
+    @State private var awaitingWine: Game?
     @State private var importing = false
     @State private var editingGame = false
     @State private var showingStats = false
@@ -79,6 +80,9 @@ struct YumePortWindow: View {
         .onExitCommand {
             if library.errorMessage != nil {
                 library.errorMessage = nil
+            } else if awaitingWine != nil {
+                if library.winePhase == nil { awaitingWine = nil }
+                else { library.cancelWineInstallation() }
             } else if editingGame {
                 editingGame = false
             } else if importing {
@@ -93,6 +97,24 @@ struct YumePortWindow: View {
             if let detail {
                 GameInfoEditor(game: detail, onDismiss: { editingGame = false }) { title, notes in
                     try library.updateDetails(for: detail, title: title, notes: notes)
+                }
+            }
+        }
+        .glassModal(isPresented: awaitingWine != nil) {
+            if let game = awaitingWine {
+                GlassDialog(width: 460) {
+                    VStack(alignment: .leading, spacing: 18) {
+                        GlassDialogTitle(title: "Windows Runtime", icon: "desktopcomputer")
+                        WineSetup(library: library) { error in
+                            awaitingWine = nil
+                            if let error {
+                                if !(error is CancellationError) { library.errorMessage = error.localizedDescription }
+                            } else { play(game) }
+                        }
+                        if library.winePhase == nil {
+                            Button("Cancel", role: .cancel) { awaitingWine = nil }
+                        }
+                    }
                 }
             }
         }
@@ -353,8 +375,18 @@ struct YumePortWindow: View {
             showImport(true)
             return
         }
-        if (game.isWindowsGame ? library.wineURL : library.runtimeURL) == nil {
-            RuntimeSelectionPanel.select(for: library, windows: game.isWindowsGame) { result in
+        if game.isWindowsGame && library.wineURL == nil {
+            awaitingWine = game
+            if library.winePhase != nil {
+                library.installWine { error in
+                    awaitingWine = nil
+                    if error == nil { play(game) }
+                }
+            }
+            return
+        }
+        if !game.isWindowsGame && library.runtimeURL == nil {
+            RuntimeSelectionPanel.select(for: library) { result in
                 switch result {
                 case .success: play(game)
                 case .failure(let error): library.errorMessage = error.localizedDescription

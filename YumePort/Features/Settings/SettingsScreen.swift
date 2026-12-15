@@ -96,25 +96,8 @@ struct SettingsScreen: View {
                 }
             }
             panel("Windows Runtime", icon: "desktopcomputer") {
-                if let wine = library.wineURL {
-                    Label(wine.path, systemImage: "checkmark.circle")
-                        .lineLimit(1).truncationMode(.middle).help(wine.path)
-                } else {
-                    Text("Install Wine separately to play Windows games.").foregroundStyle(.secondary)
-                }
-                HStack {
-                    Button {
-                        RuntimeSelectionPanel.select(for: library, windows: true) { result in
-                            if case .failure(let error) = result { errorMessage = error.localizedDescription }
-                        }
-                    } label: { Label("Choose Wine", systemImage: "folder") }
-                    .nativeAction()
-                    if FileManager.default.fileExists(atPath: library.windowsLog.path) {
-                        Button {
-                            NSWorkspace.shared.activateFileViewerSelecting([library.windowsLog])
-                        } label: { Label("Show Runtime Log", systemImage: "doc.text") }
-                        .nativeAction()
-                    }
+                WineSetup(library: library) { error in
+                    if let error, !(error is CancellationError) { errorMessage = error.localizedDescription }
                 }
             }
         }

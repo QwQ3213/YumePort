@@ -16,7 +16,7 @@ macOS 安裝檔可在 [GitHub Releases](https://github.com/QwQ3213/YumePort/rele
 | --- | --- |
 | ![繁體中文介面的 3D 封面輪播，背景隨遊戲切換](screenshots/zh-Hant/carousel.jpg) | ![繁體中文匯入頁，包含拖放區與 XP3 選擇按鈕](screenshots/zh-Hant/import.jpg) |
 
-**Windows 遊戲（原始碼版）**　另外安裝 [Wine](https://www.winehq.org/)，在設定中選擇 Wine Stable.app 或 wine 執行檔。匯入可信的 x86 或 x64 遊戲 EXE。掃描時請手動勾選 EXE。混合資料夾優先使用內建引擎，直接選擇 EXE 可改用 Wine。每款遊戲有獨立的 C 槽，可在詳細資訊的「…」調整地區設定。Wine 仍能存取本機檔案，相容性視遊戲而定。
+**Windows 遊戲（原始碼版）**　首次啟動 Windows 遊戲時按「安裝 Wine」，安裝後遊戲會自動啟動。也可以在設定中安裝或選擇現有的 Wine。YumePort 會下載並驗證 [Wine 11.0](https://github.com/Gcenx/macOS_Wine_builds/releases/tag/11.0_1)（185 MB）。配備 Apple 晶片的 Mac 需要 Rosetta。匯入可信的 x86 或 x64 遊戲 EXE。掃描時請手動勾選 EXE。混合資料夾優先使用內建引擎，直接選擇 EXE 可改用 Wine。每款遊戲有獨立的 C 槽，可在詳細資訊的「…」調整地區設定。Wine 仍能存取本機檔案，相容性視遊戲而定。
 
 ## 功能
 

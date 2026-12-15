@@ -56,9 +56,48 @@ final class GameLibrary {
         return visible.isEmpty ? Game.demos : visible
     }
 
+    private(set) var winePhase: WineInstaller.Phase?
+    @ObservationIgnored private var wineTask: Task<Void, Never>?
+    @ObservationIgnored private var wineCallbacks: [@MainActor (Error?) -> Void] = []
+    private var installer: WineInstaller {
+        WineInstaller(directory: storage.directory.appendingPathComponent("Runtimes"))
+    }
+
+    func installWine(completion: @escaping @MainActor (Error?) -> Void) {
+        wineCallbacks.append(completion)
+        guard wineTask == nil else { return }
+        winePhase = .downloading(0)
+        let installer = self.installer
+        wineTask = Task { [self] in
+            var failure: Error?
+            do {
+                let url = try await installer.install { [weak self] phase in
+                    Task { @MainActor in
+                        guard let self, self.wineTask != nil else { return }
+                        self.winePhase = phase
+                    }
+                }
+                try Task.checkCancellation()
+                try setWine(url)
+            } catch { failure = error }
+            wineTask = nil
+            winePhase = nil
+            let callbacks = wineCallbacks
+            wineCallbacks.removeAll()
+            for callback in callbacks { callback(Task.isCancelled ? CancellationError() : failure) }
+        }
+    }
+
+    func cancelWineInstallation() { wineTask?.cancel() }
+
+    var usesManagedWine: Bool {
+        guard let wineURL else { return false }
+        return wineURL == WindowsLauncher.resolve(installer.destination)
+    }
+
     var wineURL: URL? {
         if let path = document.winePath { return WindowsLauncher.resolve(URL(fileURLWithPath: path)) }
-        return WindowsLauncher.discover()
+        return WindowsLauncher.resolve(installer.destination) ?? WindowsLauncher.discover()
     }
 
     func setWine(_ url: URL) throws {
