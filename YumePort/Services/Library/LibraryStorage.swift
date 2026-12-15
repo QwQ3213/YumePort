@@ -4,6 +4,7 @@ struct LibraryDocument: Codable, Equatable {
     var games: [Game] = []
     var sessions: [PlaySession] = []
     var runtimePath: String?
+    var winePath: String?
 
     func playtime(for gameID: UUID, excluding sessionID: UUID? = nil) -> TimeInterval {
         sessions.reduce(0) { total, session in
@@ -53,7 +54,7 @@ struct LibraryStorage {
                     try data.write(to: backup, options: .withoutOverwriting)
                 }
                 document.games = zip(document.games, entries).compactMap { game, entry in
-                    entry.backend == nil || entry.backend == "kirikiri" ? game : nil
+                    entry.backend == nil || entry.backend == "kirikiri" || (game.isWindowsGame && !game.isDemo) ? game : nil
                 }
             }
             return document

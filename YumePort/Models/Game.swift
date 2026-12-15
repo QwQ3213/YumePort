@@ -16,6 +16,9 @@ struct Game: Identifiable, Codable, Equatable, Sendable {
     var favorite: Bool?
     var archivedFromLibrary: Bool?
 
+    var windowsLocale: String?
+
+    var isWindowsGame: Bool { entryName?.lowercased().hasSuffix(".exe") == true }
     var isDemo: Bool { folderPath == nil }
     var displayTitle: String { customTitle ?? title }
     var searchText: String {

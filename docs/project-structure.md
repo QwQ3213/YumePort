@@ -17,7 +17,7 @@ YumePort/
 │   ├── Models/                    游戏条目、运行会话等共用数据类型
 │   ├── Services/
 │   │   ├── Library/               本地目录导入、持久化和路径解析
-│   │   ├── Runtime/               KRKR 适配、进程启动和退出事件
+│   │   ├── Runtime/               KRKR、外部 Wine 适配、进程启动和退出事件
 │   │   ├── Playtime/              游玩会话记录和累计时长
 │   │   └── Updates/               按需查询 GitHub 发布版本
 │   ├── DesignSystem/
