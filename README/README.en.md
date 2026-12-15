@@ -16,6 +16,8 @@ Download the macOS disk image from [GitHub Releases](https://github.com/QwQ3213/
 | --- | --- |
 | ![The English 3D cover carousel with a background that follows the selected game](screenshots/en/carousel.jpg) | ![The English import page with a drop zone and an XP3 picker](screenshots/en/import.jpg) |
 
+**Windows games (source build)** Install [Wine](https://www.winehq.org/) separately and select Wine Stable.app or the wine executable in Settings. Import a trusted x86 or x64 game EXE. Select EXEs manually in scan results. Mixed folders prefer KiriKiri, so choose the EXE directly to use Wine. Each game gets a separate C drive. Use the … menu in game details to set its locale. Wine can access local files. Compatibility varies by game.
+
 ## Features
 
 - **Browse your library.** Switch between featured, carousel, and grid views. Search by game title or notes.
