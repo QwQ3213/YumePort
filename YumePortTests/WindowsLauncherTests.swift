@@ -111,7 +111,23 @@ struct WindowsLauncherTests {
     func runsWindowsFixturesTwice() async throws {
         let fixtures = URL(fileURLWithPath: try #require(ProcessInfo.processInfo.environment["YUMEPORT_WINDOWS_TEST_DIR"]))
         let library = GameLibrary(storage: storage)
-        try library.setWine(fixtures.appendingPathComponent("Wine Stable.app"))
+        let archive = fixtures.appendingPathComponent("wine.tar.xz")
+        if FileManager.default.fileExists(atPath: archive.path) {
+            let installer = WineInstaller(directory: storage.directory.appendingPathComponent("Runtimes"))
+            let bundle = try await Task.detached { try installer.unpack(archive) { _ in } }.value
+            #expect(library.usesManagedWine)
+            let reused = try await installer.install { _ in Issue.record("Expected offline reuse") }
+            #expect(bundle == reused)
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                library.installWine { error in
+                    if let error { continuation.resume(throwing: error) }
+                    else { continuation.resume() }
+                }
+            }
+            #expect(try storage.load().winePath == bundle.path)
+        } else {
+            try library.setWine(fixtures.appendingPathComponent("Wine Stable.app"))
+        }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         for cpu in ["x86", "x86_64"] {
             let exe = folder.appendingPathComponent("Test \(cpu).exe")

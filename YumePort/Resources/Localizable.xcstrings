@@ -4874,34 +4874,6 @@
         }
       }
     },
-    "Install Wine separately to play Windows games." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请单独安装 Wine 以运行 Windows 游戏。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請另外安裝 Wine 以執行 Windows 遊戲。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Windows ゲームには Wine を別途インストールしてください。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Для запуска игр Windows установите Wine отдельно."
-          }
-        }
-      }
-    },
     "Choose a folder with startup.tjs, XP3 or one EXE. For Windows games, select a trusted EXE and use Wine." : {
       "localizations" : {
         "zh-Hans" : {
@@ -4954,6 +4926,230 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выберите папку с играми KiriKiri или Windows."
+          }
+        }
+      }
+    },
+    "Install Wine" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装 Wine"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安裝 Wine"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine をインストール"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установить Wine"
+          }
+        }
+      }
+    },
+    "Wine 11.0 · 185 MB from GitHub. Apple silicon requires Rosetta." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从 GitHub 下载 Wine 11.0（185 MB）。搭载 Apple 芯片的 Mac 需要 Rosetta。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從 GitHub 下載 Wine 11.0（185 MB）。配備 Apple 晶片的 Mac 需要 Rosetta。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub から Wine 11.0（185 MB）をダウンロードします。Apple シリコン搭載 Mac では Rosetta が必要です。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine 11.0 с GitHub (185 МБ). Для Mac с чипом Apple требуется Rosetta."
+          }
+        }
+      }
+    },
+    "Verifying Wine…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在校验 Wine…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在驗證 Wine…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine を検証中…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверка Wine…"
+          }
+        }
+      }
+    },
+    "Installing Wine…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在安装 Wine…"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在安裝 Wine…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine をインストール中…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установка Wine…"
+          }
+        }
+      }
+    },
+    "Wine download failed. Check your connection and try again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine 下载失败。请检查网络连接后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine 下載失敗。請檢查網路連線後再試。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine をダウンロードできません。接続を確認して再試行してください。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось загрузить Wine. Проверьте соединение и повторите попытку."
+          }
+        }
+      }
+    },
+    "Wine verification failed. The download was discarded." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine 校验失败，已丢弃下载文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine 驗證失敗，已捨棄下載的檔案。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine の検証に失敗したため、ダウンロードしたファイルを破棄しました。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверка Wine не пройдена. Загруженный файл удалён."
+          }
+        }
+      }
+    },
+    "Could not unpack Wine. Check available space and try again." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法解压 Wine。请检查可用磁盘空间后重试。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法解壓縮 Wine。請檢查磁碟可用空間後再試。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine を展開できません。空き容量を確認して再試行してください。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось распаковать Wine. Проверьте свободное место и повторите попытку."
+          }
+        }
+      }
+    },
+    "Wine could not start. Apple silicon requires Rosetta." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine 无法启动。搭载 Apple 芯片的 Mac 需要 Rosetta。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine 無法啟動。配備 Apple 晶片的 Mac 需要 Rosetta。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine を起動できません。Apple シリコン搭載 Mac では Rosetta が必要です。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось запустить Wine. Для Mac с чипом Apple требуется Rosetta."
           }
         }
       }
