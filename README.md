@@ -14,7 +14,7 @@ macOS 安装包可在 [GitHub Releases](https://github.com/QwQ3213/YumePort/rele
 | --- | --- |
 | ![简体中文界面的 3D 封面轮播，背景随当前游戏切换](README/screenshots/zh-Hans/carousel.jpg) | ![简体中文导入页，带拖放区和 XP3 文件选择按钮](README/screenshots/zh-Hans/import.jpg) |
 
-**Windows 游戏（源码版）**　单独安装 [Wine](https://www.winehq.org/)，在设置中选择 Wine Stable.app 或 wine 可执行文件。导入可信的 x86 或 x64 游戏 EXE。扫描结果中的 EXE 需要手动勾选。混合目录默认用内置引擎，直接选择 EXE 可改用 Wine。每款游戏有独立的 C 盘，可在详情页的「…」中调整区域设置。Wine 仍能访问本机文件，兼容性因游戏而异。
+**Windows 游戏（源码版）**　首次启动 Windows 游戏时点「安装 Wine」，安装后游戏会自动启动。也可在设置中安装或选择已有的 Wine。YumePort 会下载并校验 [Wine 11.0](https://github.com/Gcenx/macOS_Wine_builds/releases/tag/11.0_1)（185 MB）。搭载 Apple 芯片的 Mac 需要 Rosetta。导入可信的 x86 或 x64 游戏 EXE。扫描结果中的 EXE 需要手动勾选。混合目录默认用内置引擎，直接选择 EXE 可改用 Wine。每款游戏有独立的 C 盘，可在详情页的「…」中调整区域设置。Wine 仍能访问本机文件，兼容性因游戏而异。
 
 ## 功能
 

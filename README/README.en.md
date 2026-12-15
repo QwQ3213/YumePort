@@ -16,7 +16,7 @@ Download the macOS disk image from [GitHub Releases](https://github.com/QwQ3213/
 | --- | --- |
 | ![The English 3D cover carousel with a background that follows the selected game](screenshots/en/carousel.jpg) | ![The English import page with a drop zone and an XP3 picker](screenshots/en/import.jpg) |
 
-**Windows games (source build)** Install [Wine](https://www.winehq.org/) separately and select Wine Stable.app or the wine executable in Settings. Import a trusted x86 or x64 game EXE. Select EXEs manually in scan results. Mixed folders prefer KiriKiri, so choose the EXE directly to use Wine. Each game gets a separate C drive. Use the … menu in game details to set its locale. Wine can access local files. Compatibility varies by game.
+**Windows games (source build)** Click **Install Wine** on first play. YumePort downloads and verifies [Wine 11.0](https://github.com/Gcenx/macOS_Wine_builds/releases/tag/11.0_1) (185 MB), then starts the game. You can also install Wine or select an existing copy in Settings. Apple silicon requires Rosetta. Import a trusted x86 or x64 game EXE. Select EXEs manually in scan results. Mixed folders prefer KiriKiri, so choose the EXE directly to use Wine. Each game gets a separate C drive. Use the … menu in game details to set its locale. Wine can access local files. Compatibility varies by game.
 
 ## Features
 
