@@ -158,12 +158,17 @@ struct SettingsScreen: View {
                 } label: {
                     Circle()
                         .fill(option.fill)
+                        .overlay { Circle().strokeBorder(.black.opacity(0.15), lineWidth: 0.75) }
                         .frame(width: 20, height: 20)
                         .overlay {
-                            if accent == option {
+                            if option == .untinted {
+                                Image(systemName: "circle.slash")
+                                    .font(.system(size: 19, weight: .regular))
+                                    .foregroundStyle(.secondary)
+                            } else if accent == option {
                                 Image(systemName: "checkmark")
                                     .font(.system(size: 10, weight: .bold))
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(option.label)
                             }
                         }
                         .padding(3)
@@ -171,14 +176,15 @@ struct SettingsScreen: View {
                         .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
+                .toolbarHover()
                 .accessibilityLabel(Text(option.title))
                 .accessibilityAddTraits(accent == option ? .isSelected : [])
                 .help(Text(option.title))
             }
-            Text(accent.title)
-                .foregroundStyle(.secondary)
-                .padding(.leading, 4)
         }
+        .fixedSize(horizontal: true, vertical: false)
+        .accessibilityElement(children: .contain)
+        .accessibilityValue(Text(accent.title))
     }
 
     private var appearanceRow: some View {

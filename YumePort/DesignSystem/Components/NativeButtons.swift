@@ -15,7 +15,7 @@ extension View {
     }
 
     func nativeAction(primary: Bool = false, size: ControlSize = .large) -> some View {
-        standardButton(primary: primary)
+        modifier(ActionAppearance(primary: primary))
             .controlSize(size)
             .buttonBorderShape(.capsule)
             .labelStyle(.titleAndIcon)
@@ -29,7 +29,7 @@ extension View {
     }
 
     @ViewBuilder
-    private func standardButton(primary: Bool) -> some View {
+    fileprivate func standardButton(primary: Bool) -> some View {
         #if compiler(>=6.2)
         if #available(macOS 26, *) {
             if primary {
@@ -52,5 +52,35 @@ extension View {
         } else {
             buttonStyle(.bordered)
         }
+    }
+}
+
+private struct ActionAppearance: ViewModifier {
+    @Environment(\.libraryAccent) private var accent
+    let primary: Bool
+
+    func body(content: Content) -> some View {
+        content.standardButton(primary: primary && accent != .untinted)
+    }
+}
+
+extension View {
+    func toolbarHover() -> some View { modifier(ControlHover()) }
+}
+
+private struct ControlHover: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.isEnabled) private var enabled
+    @State private var hovered = false
+
+    func body(content: Content) -> some View {
+        content
+            .overlay {
+                Capsule().fill(.primary.opacity(hovered && enabled ? 0.08 : 0))
+                    .allowsHitTesting(false)
+            }
+            .scaleEffect(hovered && enabled && !reduceMotion ? 1.035 : 1)
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.16), value: hovered)
+            .onHover { hovered = $0 }
     }
 }

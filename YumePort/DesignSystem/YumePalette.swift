@@ -36,10 +36,13 @@ enum YumePalette {
 }
 
 enum LibraryAccent: String, CaseIterable {
+    // Keep the saved selection from the first preview.
+    case untinted = "white"
     case blue, asagi, wisteria, roseClay, tokiwa, amber
 
     var title: LocalizedStringKey {
         switch self {
+        case .untinted: "No Accent"
         case .blue: "Blue"
         case .asagi: "Asagi"
         case .wisteria: "Wisteria"
@@ -51,6 +54,7 @@ enum LibraryAccent: String, CaseIterable {
 
     private var rgb: UInt32 {
         switch self {
+        case .untinted: 0
         case .blue: 0x0071E5
         case .asagi: 0x00818F
         case .wisteria: 0x855DBE
@@ -60,9 +64,12 @@ enum LibraryAccent: String, CaseIterable {
         }
     }
 
-    var fill: Color { Color(nsColor: base) }
+    var tint: Color? { self == .untinted ? nil : Color(nsColor: base) }
+    var fill: Color { tint ?? .clear }
+    var label: Color { self == .untinted ? .primary : .white }
     var ink: Color {
-        YumePalette.adaptive(light: base.blended(withFraction: 0.20, of: .black) ?? base,
+        if self == .untinted { return .primary }
+        return YumePalette.adaptive(light: base.blended(withFraction: 0.20, of: .black) ?? base,
                              dark: base.blended(withFraction: 0.46, of: .white) ?? base)
     }
 

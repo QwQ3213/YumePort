@@ -15,10 +15,8 @@ struct YumePortWindow: View {
     @State private var selectedID: UUID?
     @State private var detailID: UUID?
     @State private var query = ""
-    @State private var presentingSearch = false
+    @State private var searchExpanded = false
     @State private var searchHovered = false
-
-    private var searchExpanded: Bool { presentingSearch || !query.isEmpty }
 
     @State private var importing = false
     @State private var editingGame = false
@@ -53,7 +51,6 @@ struct YumePortWindow: View {
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .animation(reduceMotion ? nil : .easeInOut(duration: 0.22), value: filteredGames.isEmpty)
-                .simultaneousGesture(TapGesture().onEnded { searchFocused = false })
                 .ignoresSafeArea(.container, edges: .top)
             toolbar
                 .padding(.vertical, 11)
@@ -84,7 +81,7 @@ struct YumePortWindow: View {
                 showImport(false)
             } else if detail != nil {
                 showDetail(nil)
-            } else if searchExpanded {
+            } else if searchExpanded || !query.isEmpty {
                 dismissSearch()
             }
         }
@@ -184,6 +181,7 @@ struct YumePortWindow: View {
                     .fixedSize()
                     .contentShape(Capsule())
                     .foregroundStyle(accent.ink)
+                    .toolbarHover()
             }
             .buttonStyle(.plain)
             .help(detail == nil && !importing ? "Go to First Game" : "Back to Library")
@@ -230,8 +228,9 @@ struct YumePortWindow: View {
             .toolbarIconLabel()
             .frame(width: height, height: height)
             .contentShape(Circle())
-            .foregroundStyle(prominent ? .white : YumePalette.paper)
-            .background(prominent ? accent.fill : YumePalette.secondary.opacity(0.09), in: Circle())
+            .foregroundStyle(prominent ? accent.label : YumePalette.paper)
+            .background(prominent && accent != .untinted ? accent.fill : YumePalette.secondary.opacity(0.09), in: Circle())
+            .toolbarHover()
     }
 
     private var libraryOptions: some View {
@@ -289,6 +288,7 @@ struct YumePortWindow: View {
                 .foregroundStyle(layout == option ? accent.ink : YumePalette.secondary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .contentShape(Rectangle())
+                .toolbarHover()
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(title))
@@ -300,8 +300,8 @@ struct YumePortWindow: View {
         let height = YumePalette.toolbarControlHeight
         return HStack(spacing: 0) {
             Button {
-                presentingSearch = true
-                if !query.isEmpty { searchFocused = true }
+                if searchExpanded { searchFocused = true }
+                else { searchExpanded = true }
             } label: {
                 Image(systemName: "magnifyingglass")
                     .font(.system(size: 13, weight: .semibold))
@@ -318,7 +318,7 @@ struct YumePortWindow: View {
                 TextField("Search Library", text: $query)
                     .textFieldStyle(.plain)
                     .focused($searchFocused)
-                    .onAppear { if presentingSearch { searchFocused = true } }
+                    .onAppear { searchFocused = true }
                     .onExitCommand { dismissSearch() }
                     .accessibilityIdentifier("library-search")
                     .transition(.opacity)
@@ -341,26 +341,45 @@ struct YumePortWindow: View {
         .frame(minWidth: searchExpanded ? 120 : height, maxWidth: searchExpanded ? 320 : height,
                minHeight: height, maxHeight: height, alignment: .leading)
         .clipShape(Capsule())
-        .background(YumePalette.secondary.opacity(0.09), in: Capsule())
-        .background(accent.fill.opacity(searchFocused ? 0.07 : 0), in: Capsule())
+        .background(YumePalette.secondary.opacity(searchHovered ? 0.16 : 0.09), in: Capsule())
+        .background(accent.ink.opacity(searchFocused ? 0.07 : 0), in: Capsule())
+        .overlay(alignment: .topTrailing) {
+            if !searchExpanded && !query.isEmpty {
+                Circle().fill(accent.ink).frame(width: 7, height: 7)
+                    .allowsHitTesting(false)
+            }
+        }
         .overlay {
             Capsule()
                 .strokeBorder(accent.ink.opacity(searchFocused ? 0.65 : searchHovered ? 0.25 : 0), lineWidth: 1)
                 .allowsHitTesting(false)
         }
+        .scaleEffect(searchHovered && !searchExpanded && !reduceMotion ? 1.035 : 1)
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.16), value: searchHovered)
         .onHover { searchHovered = $0 }
-        .onChange(of: searchFocused) { presentingSearch = searchFocused }
+        .background {
+            if searchExpanded {
+                SearchClickObserver { collapseSearch() }
+            }
+        }
+        .onChange(of: searchFocused) { if !searchFocused { searchExpanded = false } }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didResignActiveNotification)) { _ in
+            collapseSearch()
+        }
     }
 
     private func dismissSearch() {
         query = ""
+        collapseSearch()
+    }
+
+    private func collapseSearch() {
         searchFocused = false
-        presentingSearch = false
+        searchExpanded = false
     }
 
     private func showDetail(_ game: Game?) {
-        presentingSearch = false
-        searchFocused = false
+        collapseSearch()
         if let game { selectedID = game.id }
         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.20)) {
             detailID = game?.id
@@ -368,8 +387,7 @@ struct YumePortWindow: View {
     }
 
     private func showImport(_ show: Bool) {
-        presentingSearch = false
-        searchFocused = false
+        collapseSearch()
         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.20)) {
             importing = show
         }
@@ -451,4 +469,32 @@ private enum LibraryOrder: String {
     case title
     case recent
     case playtime
+}
+
+// Observe only while expanded. Return the click unchanged so the target still receives it.
+private struct SearchClickObserver: NSViewRepresentable {
+    let onOutsideClick: () -> Void
+
+    func makeNSView(context: Context) -> ObserverView {
+        let view = ObserverView()
+        view.monitor = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak view] event in
+            guard let view, let window = view.window else { return event }
+            if event.window !== window || !view.bounds.contains(view.convert(event.locationInWindow, from: nil)) {
+                DispatchQueue.main.async { onOutsideClick() }
+            }
+            return event
+        }
+        return view
+    }
+
+    func updateNSView(_ view: ObserverView, context: Context) {}
+
+    static func dismantleNSView(_ view: ObserverView, coordinator: ()) {
+        if let monitor = view.monitor { NSEvent.removeMonitor(monitor) }
+    }
+
+    final class ObserverView: NSView {
+        var monitor: Any?
+        override func hitTest(_ point: NSPoint) -> NSView? { nil }
+    }
 }

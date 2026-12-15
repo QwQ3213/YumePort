@@ -12,7 +12,7 @@ struct YumePortApp: App {
             YumePortWindow(library: library)
                 .frame(minWidth: 760, minHeight: 490)
                 .environment(\.libraryAccent, accent)
-                .tint(accent.fill)
+                .tint(accent.tint)
                 .environment(\.locale, language.locale)
                 .onChange(of: appearance, initial: true) { appearance.apply() }
                 .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
@@ -27,7 +27,7 @@ struct YumePortApp: App {
         Settings {
             SettingsScreen(accent: $accent, language: $language, appearance: $appearance, library: library)
                 .environment(\.libraryAccent, accent)
-                .tint(accent.fill)
+                .tint(accent.tint)
                 .environment(\.locale, language.locale)
                 .onChange(of: appearance, initial: true) { appearance.apply() }
         }
