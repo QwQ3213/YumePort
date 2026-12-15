@@ -30,7 +30,7 @@ struct PlayStatsScreen: View {
                             x: .value(Text("Date"), day.date, unit: .day),
                             y: .value(Text(units.label), day.seconds / units.seconds)
                         )
-                        .foregroundStyle(YumePalette.paper.opacity(0.74))
+                        .foregroundStyle(YumePalette.accent.gradient)
                     }
                     .chartYAxisLabel { Text(units.label) }
                     .frame(height: 145)

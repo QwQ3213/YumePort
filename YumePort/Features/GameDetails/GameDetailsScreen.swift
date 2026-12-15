@@ -58,8 +58,7 @@ struct GameDetailsScreen: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 17)
                         .padding(.vertical, 13)
-                        .glassSurface(.rect(cornerRadius: 19), tint: YumePalette.surface.opacity(0.35),
-                                      style: YumePalette.panelGlass)
+                        .groupedPanel()
                     }
                 }
                 .padding(.horizontal, YumePalette.margin)
@@ -247,8 +246,7 @@ struct GameDetailsScreen: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 17)
         .padding(.vertical, 13)
-        .glassSurface(.rect(cornerRadius: 19), tint: YumePalette.surface.opacity(0.35),
-                      style: YumePalette.panelGlass)
+        .groupedPanel()
     }
 
     private var durationLabel: some View {

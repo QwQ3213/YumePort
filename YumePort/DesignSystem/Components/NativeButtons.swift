@@ -33,7 +33,7 @@ extension View {
         #if compiler(>=6.2)
         if #available(macOS 26, *) {
             if primary {
-                buttonStyle(.glass(.regular.tint(.gray.opacity(0.22)).interactive()))
+                buttonStyle(.glassProminent).tint(YumePalette.action).foregroundStyle(.white)
             } else {
                 buttonStyle(.glass)
             }
@@ -48,7 +48,7 @@ extension View {
     @ViewBuilder
     private func borderedAction(primary: Bool) -> some View {
         if primary {
-            buttonStyle(.borderedProminent).tint(.gray)
+            buttonStyle(.borderedProminent).tint(YumePalette.action).foregroundStyle(.white)
         } else {
             buttonStyle(.bordered)
         }

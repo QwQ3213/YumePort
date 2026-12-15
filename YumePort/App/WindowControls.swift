@@ -11,18 +11,18 @@ struct WindowControls: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            control("Close Window", icon: "xmark",
+            control("Close Window", icon: "xmark", color: Color(red: 1, green: 0.37, blue: 0.34),
                     id: "window-close") { window?.performClose(nil) }
-            control("Minimize Window", icon: "minus",
+            control("Minimize Window", icon: "minus", color: Color(red: 1, green: 0.74, blue: 0.18),
                     id: "window-minimize") { window?.miniaturize(nil) }
                 .disabled(isFullScreen)
             control(isFullScreen ? "Exit Full Screen" : "Enter Full Screen",
                     icon: isFullScreen ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right",
-                    id: "window-fullscreen") {
+                    color: Color(red: 0.16, green: 0.78, blue: 0.25), id: "window-fullscreen") {
                 window?.toggleFullScreen(nil)
             }
         }
-        .glassSurface(.capsule, style: YumePalette.controlGlass)
+        .padding(.trailing, 6)
         .disabled(window == nil)
         .opacity(activeState == .inactive ? 0.68 : 1)
         .background {
@@ -41,19 +41,20 @@ struct WindowControls: View {
     }
 
     private func control(
-        _ title: LocalizedStringKey, icon: String, id: String, action: @escaping () -> Void
+        _ title: LocalizedStringKey, icon: String, color: Color, id: String, action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            Image(systemName: icon)
-                .toolbarIconLabel()
-                .frame(width: 32, height: YumePalette.toolbarControlHeight)
-                .background {
-                    if hoveredControl == id {
-                        Circle()
-                            .fill(.primary.opacity(0.13))
-                            .frame(width: YumePalette.toolbarControlHeight - 6)
+            Circle()
+                .fill(activeState == .inactive && hoveredControl == nil ? Color.secondary.opacity(0.45) : color)
+                .frame(width: 12, height: 12)
+                .overlay {
+                    if hoveredControl != nil {
+                        Image(systemName: icon)
+                            .font(.system(size: 7, weight: .heavy))
+                            .foregroundStyle(.black.opacity(0.65))
                     }
                 }
+                .frame(width: 20, height: YumePalette.toolbarControlHeight)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

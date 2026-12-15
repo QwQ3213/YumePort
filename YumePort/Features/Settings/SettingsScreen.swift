@@ -123,10 +123,7 @@ struct SettingsScreen: View {
         .fixedSize(horizontal: false, vertical: true)
         .padding(25)
         .frame(width: 570)
-        .background(alignment: .topTrailing) {
-            RadialGradient(colors: [YumePalette.ambient.opacity(0.70), YumePalette.window.opacity(0.32)],
-                           center: .topTrailing, startRadius: 5, endRadius: 500)
-        }
+        .background(YumePalette.window.opacity(0.90))
         .modifier(SettingsWindowMaterial())
         .sheet(isPresented: $configuringHitode) {
             HitodeRuntimeSetupScreen(library: library)
@@ -163,14 +160,18 @@ struct SettingsScreen: View {
         _ title: LocalizedStringKey, icon: String, @ViewBuilder content: () -> Content
     ) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label(title, systemImage: icon)
+            Label {
+                Text(title)
+            } icon: {
+                Image(systemName: icon).foregroundStyle(YumePalette.accent)
+            }
                 .font(.headline)
                 .foregroundStyle(YumePalette.paper)
             content()
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(16)
-        .glassSurface(.rect(cornerRadius: 18), style: YumePalette.panelGlass)
+        .groupedPanel()
     }
 }
 

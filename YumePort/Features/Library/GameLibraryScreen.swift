@@ -83,7 +83,15 @@ struct GameLibraryScreen: View {
     }
 
     private var shelfTitle: some View {
-        Text(selected.isDemo ? "Sample Games" : "My Games")
+        HStack(spacing: 8) {
+            Text(selected.isDemo ? "Sample Games" : "My Games")
+            Text(games.count, format: .number)
+                .font(.caption.weight(.semibold).monospacedDigit())
+                .foregroundStyle(YumePalette.accent)
+                .padding(.horizontal, 7)
+                .padding(.vertical, 2)
+                .background(YumePalette.accent.opacity(0.11), in: Capsule())
+        }
             .font(.system(size: 16, weight: .semibold))
             .foregroundStyle(YumePalette.paper)
             .accessibilityAddTraits(.isHeader)
@@ -313,7 +321,8 @@ private struct CoverTile: View {
         .clipShape(shape)
         .overlay {
             shape.strokeBorder(
-                .white.opacity(selected ? 0.66 : hovered ? 0.30 : 0.12), lineWidth: 1
+                selected ? YumePalette.accent : Color.white.opacity(hovered ? 0.35 : 0.12),
+                lineWidth: selected ? 3 : 1
             )
             .allowsHitTesting(false)
         }
