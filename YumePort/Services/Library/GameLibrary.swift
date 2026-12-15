@@ -15,7 +15,7 @@ enum LibraryFailure: LocalizedError {
         case .missingGameFolder:
             AppLanguage.text("The game folder could not be found. Check that the drive is connected and the folder has not moved.")
         case .invalidGameFolder:
-            AppLanguage.text("Choose a game folder, an XP3 archive, or startup.tjs.")
+            AppLanguage.text("Choose a game folder, XP3, startup.tjs or a Windows x86/x64 EXE.")
         case .missingGameEntry:
             AppLanguage.text("The selected game entry could not be found. Check the game folder for missing files.")
         case .invalidRuntime:
@@ -54,6 +54,28 @@ final class GameLibrary {
     var games: [Game] {
         let visible = document.games.filter { $0.archivedFromLibrary != true }
         return visible.isEmpty ? Game.demos : visible
+    }
+
+    var wineURL: URL? {
+        if let path = document.winePath { return WindowsLauncher.resolve(URL(fileURLWithPath: path)) }
+        return WindowsLauncher.discover()
+    }
+
+    func setWine(_ url: URL) throws {
+        guard WindowsLauncher.resolve(url) != nil else { throw WindowsLauncher.Failure.missingWine }
+        var changed = document
+        changed.winePath = url.path
+        try replaceDocument(changed)
+    }
+
+    func windowsPrefix(for game: Game) -> URL {
+        storage.directory.appendingPathComponent("Windows/\(game.id.uuidString)", isDirectory: true)
+    }
+
+    var windowsLog: URL { storage.directory.appendingPathComponent("Logs/Windows.log") }
+
+    func setWindowsLocale(_ locale: String?, for game: Game) throws {
+        try editGame(game) { $0.windowsLocale = locale }
     }
 
     var runtimeURL: URL? {
@@ -97,7 +119,8 @@ final class GameLibrary {
     var saveBackupStorage: URL { storage.directory }
 
     func setSaveFolder(_ folder: URL, for game: Game) throws {
-        let valid = try GameSaveBackups.validateFolder(folder, storageDirectory: storage.directory, gameFolder: game.folderURL)
+        let valid = try GameSaveBackups.validateFolder(folder, storageDirectory: storage.directory,
+                                                       gameFolder: game.folderURL, gameID: game.id)
         try editGame(game) { $0.saveFolderPath = valid.path }
     }
 
@@ -131,14 +154,16 @@ final class GameLibrary {
         let item = location.standardizedFileURL.resolvingSymlinksInPath()
         let values = try item.resourceValues(forKeys: [.isDirectoryKey, .isRegularFileKey])
         let isDirectory = values.isDirectory == true
-        guard isDirectory || (values.isRegularFile == true && KRKRLauncher.isLaunchEntry(item)) else {
+        guard isDirectory || (values.isRegularFile == true && (KRKRLauncher.isLaunchEntry(item) || WindowsLauncher.accepts(item))) else {
             throw LibraryFailure.invalidGameFolder
         }
 
         let folder = isDirectory ? item : item.deletingLastPathComponent()
         let files = try regularFiles(in: folder)
         let inferredKiriKiri = KRKRLauncher.launchEntry(in: files)
-        guard let entry = isDirectory ? inferredKiriKiri : item else {
+        let executables = isDirectory && inferredKiriKiri == nil ? files.filter(WindowsLauncher.accepts) : []
+        guard executables.count <= 1 else { throw WindowsLauncher.Failure.multipleEntries }
+        guard let entry = isDirectory ? (inferredKiriKiri ?? executables.first) : item else {
             throw LibraryFailure.invalidGameFolder
         }
 
@@ -155,7 +180,7 @@ final class GameLibrary {
 
         let title = isDirectory || entry == inferredKiriKiri
             ? folder.lastPathComponent : entry.deletingPathExtension().lastPathComponent
-        let entryName = isDirectory ? nil : entry.lastPathComponent
+        let entryName = isDirectory && inferredKiriKiri != nil ? nil : entry.lastPathComponent
         let game = Game(id: UUID(), title: title, folderPath: folder.path, coverName: GameCover.find(in: files),
                         demoArtwork: nil, demoSeconds: nil, entryName: entryName)
         var changed = document
@@ -288,13 +313,23 @@ final class GameLibrary {
         let entry = try launchEntry(for: game, in: regularFiles(in: folder))
 
         let session = ActivePlaySession(gameID: game.id)
-        guard let runtimeURL else { throw LibraryFailure.invalidRuntime }
+        let runtimeURL: URL
+        let environment: [String: String]?
+        if game.isWindowsGame {
+            guard let wineURL else { throw WindowsLauncher.Failure.missingWine }
+            runtimeURL = wineURL
+            environment = try WindowsLauncher.environment(prefix: windowsPrefix(for: game), locale: game.windowsLocale)
+        } else {
+            guard let runtime = self.runtimeURL else { throw LibraryFailure.invalidRuntime }
+            runtimeURL = runtime
+            environment = nil
+        }
         let coverCapture = runtimeURL == builtInRuntimeURL && game.coverURL == nil
             ? FileManager.default.temporaryDirectory.appendingPathComponent("YumePort-Cover-\(session.id).png")
             : nil
-        let arguments = KRKRLauncher.arguments(for: entry, in: folder, coverCapture: coverCapture)
+        let arguments = game.isWindowsGame ? [entry.path] : KRKRLauncher.arguments(for: entry, in: folder, coverCapture: coverCapture)
         try launcher.launch(executable: runtimeURL, gameFolder: folder, arguments: arguments,
-                            logURL: runtimeLog) { [weak self] exit in
+                            logURL: game.isWindowsGame ? windowsLog : runtimeLog, environment: environment) { [weak self] exit in
             defer {
                 if let coverCapture { try? FileManager.default.removeItem(at: coverCapture) }
             }
@@ -303,7 +338,9 @@ final class GameLibrary {
             let elapsed = exit.uptime - session.startUptime
             self.saveSession(session.record(seconds: elapsed))
             if exit.status != 0 {
-                self.errorMessage = AppLanguage.text("The KiriKiri runtime exited with status \(exit.status). See the runtime log in Settings.")
+                self.errorMessage = game.isWindowsGame
+                    ? AppLanguage.text("Windows game exited unexpectedly. See the Windows log in Settings.")
+                    : AppLanguage.text("The KiriKiri runtime exited with status \(exit.status). See the runtime log in Settings.")
             } else if let coverCapture,
                       FileManager.default.isReadableFile(atPath: coverCapture.path),
                       let currentGame = self.document.games.first(where: { $0.id == game.id }),
@@ -321,7 +358,7 @@ final class GameLibrary {
         } else {
             entry = KRKRLauncher.launchEntry(in: files)
         }
-        guard let entry, KRKRLauncher.isLaunchEntry(entry) else { throw LibraryFailure.missingGameEntry }
+        guard let entry, KRKRLauncher.isLaunchEntry(entry) || WindowsLauncher.accepts(entry) else { throw LibraryFailure.missingGameEntry }
         return entry
     }
 

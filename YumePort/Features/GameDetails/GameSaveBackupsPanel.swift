@@ -89,7 +89,7 @@ struct GameSaveBackupsPanel: View {
             Button {
                 chooseFolder(title: "Choose Save Folder") { selection in
                     let checked = try GameSaveBackups.validateFolder(selection, storageDirectory: backups.storageDirectory,
-                                                                    gameFolder: backups.gameFolder)
+                                                                    gameFolder: backups.gameFolder, gameID: backups.gameID)
                     try onChooseFolder(checked)
                     saveFolder = checked
                 }

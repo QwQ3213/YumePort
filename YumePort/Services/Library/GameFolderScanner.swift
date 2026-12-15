@@ -67,7 +67,7 @@ enum GameFolderScanner {
                 limitReached = true
             }
             guard values.isRegularFile == true else { continue }
-            if KRKRLauncher.isLaunchEntry(location) {
+            if KRKRLauncher.isLaunchEntry(location) || WindowsLauncher.accepts(location) {
                 let entry = location.standardizedFileURL.resolvingSymlinksInPath()
                 files[entry.deletingLastPathComponent(), default: []].append(entry)
             }
@@ -79,7 +79,9 @@ enum GameFolderScanner {
         for directory in files.keys.sorted(by: ordered) {
             try Task.checkCancellation()
             guard let entries = files[directory] else { continue }
-            if let entry = KRKRLauncher.launchEntry(in: entries.sorted(by: ordered)) {
+            let sorted = entries.sorted(by: ordered)
+            let preferred = KRKRLauncher.launchEntry(in: sorted)
+            for entry in sorted where entry == preferred || entry.pathExtension.lowercased() == "exe" {
                 let relative = entry.pathComponents.dropFirst(rootDepth).joined(separator: "/")
                 candidates.append(GameFolderScanCandidate(entry: entry, relativePath: relative))
             }

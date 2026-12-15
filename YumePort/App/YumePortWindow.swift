@@ -353,8 +353,8 @@ struct YumePortWindow: View {
             showImport(true)
             return
         }
-        if library.runtimeURL == nil {
-            RuntimeSelectionPanel.select(for: library) { result in
+        if (game.isWindowsGame ? library.wineURL : library.runtimeURL) == nil {
+            RuntimeSelectionPanel.select(for: library, windows: game.isWindowsGame) { result in
                 switch result {
                 case .success: play(game)
                 case .failure(let error): library.errorMessage = error.localizedDescription

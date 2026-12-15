@@ -14,6 +14,7 @@ final class RuntimeProcess {
         gameFolder: URL,
         arguments: [String],
         logURL: URL,
+        environment: [String: String]? = nil,
         completion: @escaping @MainActor @Sendable (Exit) -> Void
     ) throws {
         guard process == nil else { throw LibraryFailure.gameAlreadyRunning }
@@ -25,6 +26,7 @@ final class RuntimeProcess {
         child.executableURL = executable
         child.currentDirectoryURL = gameFolder
         child.arguments = arguments
+        child.environment = environment
         child.standardInput = FileHandle.nullDevice
 
         try FileManager.default.createDirectory(at: logURL.deletingLastPathComponent(), withIntermediateDirectories: true)

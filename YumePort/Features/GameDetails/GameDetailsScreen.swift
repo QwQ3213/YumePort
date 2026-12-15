@@ -22,7 +22,7 @@ struct GameDetailsScreen: View {
                 FeaturedGameArtwork(game: game, captionHeight: captionHeight)
                 VStack(alignment: .leading, spacing: 22) {
                     VStack(alignment: .leading, spacing: 12) {
-                        Label(game.isDemo ? "Sample Game" : "KiriKiri", systemImage: "gamecontroller")
+                        Label(game.isDemo ? "Sample Game" : (game.isWindowsGame ? "Windows" : "KiriKiri"), systemImage: "gamecontroller")
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(YumePalette.accent(for: game))
                         FeaturedGameTitle(
@@ -127,6 +127,27 @@ struct GameDetailsScreen: View {
                 Label("Save Backups", systemImage: "externaldrive")
             }
             .disabled(library.activeSession != nil)
+            if game.isWindowsGame {
+                Menu("Windows Locale") {
+                    Picker("Windows Locale", selection: Binding(
+                        get: { game.windowsLocale ?? "" },
+                        set: { value in update { try library.setWindowsLocale(value.isEmpty ? nil : value, for: game) } }
+                    )) {
+                        Text("System Default").tag("")
+                        Text(verbatim: "日本語").tag("ja_JP.UTF-8")
+                        Text(verbatim: "简体中文").tag("zh_CN.UTF-8")
+                        Text(verbatim: "繁體中文").tag("zh_TW.UTF-8")
+                        Text(verbatim: "English").tag("en_US.UTF-8")
+                        Text(verbatim: "한국어").tag("ko_KR.UTF-8")
+                    }
+                    .pickerStyle(.inline)
+                }
+                .disabled(running)
+                let drive = library.windowsPrefix(for: game).appendingPathComponent("drive_c")
+                if FileManager.default.fileExists(atPath: drive.path) {
+                    Button("Open Windows Drive") { NSWorkspace.shared.open(drive) }
+                }
+            }
             Button(action: chooseNewFolder) {
                 Label("Relink Game Folder", systemImage: "folder.badge.plus")
             }

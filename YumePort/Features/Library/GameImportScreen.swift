@@ -40,7 +40,7 @@ struct GameImportScreen: View {
             Text("Import Game")
                 .font(.system(size: 29, weight: .semibold))
                 .accessibilityAddTraits(.isHeader)
-            instruction("Game Folder", icon: "folder", text: "Choose the folder containing startup.tjs or the main XP3 archive.")
+            instruction("Game Folder", icon: "folder", text: "Choose a folder with startup.tjs, XP3 or one EXE. For Windows games, select a trusted EXE and use Wine.")
             instruction("Specific XP3", icon: "doc", text: "Choose the XP3 you want to launch. Keep the other game files beside it.")
             Label("Extract .rar or .zip files before importing.", systemImage: "archivebox")
                 .font(.caption)
@@ -120,7 +120,7 @@ struct GameImportScreen: View {
             } else {
                 Text("Drop a game folder or file here")
                     .font(.headline)
-                Text(verbatim: "XP3 · startup.tjs")
+                Text(verbatim: "XP3 · startup.tjs · EXE")
                     .font(.caption)
                     .foregroundStyle(YumePalette.secondary)
             }
@@ -182,7 +182,7 @@ struct GameImportScreen: View {
         panel.title = xp3Only ? AppLanguage.text("Choose XP3") : AppLanguage.text("Choose Folder or File")
         panel.prompt = AppLanguage.text("Choose")
         panel.canChooseDirectories = !xp3Only
-        panel.allowedContentTypes = (xp3Only ? ["xp3"] : ["xp3", "tjs"]).compactMap { UTType(filenameExtension: $0) }
+        panel.allowedContentTypes = (xp3Only ? ["xp3"] : ["xp3", "tjs", "exe"]).compactMap { UTType(filenameExtension: $0) }
         LocalFilePanel.present(panel, onSelection: stage)
     }
 
@@ -204,7 +204,7 @@ struct GameImportScreen: View {
     private func stage(_ url: URL) {
         guard url.isFileURL else { return }
         let isDirectory = (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true
-        guard isDirectory || KRKRLauncher.isLaunchEntry(url) else {
+        guard isDirectory || KRKRLauncher.isLaunchEntry(url) || WindowsLauncher.accepts(url) else {
             selection = nil
             errorMessage = LibraryFailure.invalidGameFolder.localizedDescription
             return

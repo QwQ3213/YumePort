@@ -589,34 +589,6 @@
         }
       }
     },
-    "Choose a game folder, an XP3 archive, or startup.tjs." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "请选择游戏目录、XP3 归档或 startup.tjs。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "請選取遊戲資料夾、XP3 封存檔或 startup.tjs。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ゲームフォルダ、XP3 アーカイブ、または startup.tjs を選択してください。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите папку игры, архив XP3 или файл startup.tjs."
-          }
-        }
-      }
-    },
     "Choose an executable macOS KiriKiri runtime." : {
       "localizations" : {
         "zh-Hans" : {
@@ -641,34 +613,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выберите исполняемый файл KiriKiri для macOS."
-          }
-        }
-      }
-    },
-    "Choose the folder containing startup.tjs or the main XP3 archive." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择包含 startup.tjs 或主 XP3 文件的游戏文件夹。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "選擇包含 startup.tjs 或主 XP3 檔案的遊戲資料夾。"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "startup.tjs またはメインの XP3 が入っているフォルダを選択してください。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выберите папку с startup.tjs или основным архивом XP3."
           }
         }
       }
@@ -4706,30 +4650,310 @@
         }
       }
     },
-    "Choose a folder containing KiriKiri games." : {
+    "Choose the game EXE from this folder." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择包含吉里吉里游戏的文件夹。"
+            "value" : "请选择此文件夹中的游戏 EXE。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選擇包含吉里吉里遊戲的資料夾。"
+            "value" : "請選擇此資料夾中的遊戲 EXE。"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "吉里吉里のゲームが入ったフォルダを選択してください。"
+            "value" : "このフォルダからゲームの EXE を選んでください。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите папку с играми KiriKiri."
+            "value" : "Выберите EXE игры из этой папки."
+          }
+        }
+      }
+    },
+    "Select Wine Stable.app or a wine or wine64 executable." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择 Wine Stable.app 或 wine、wine64 可执行文件。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇 Wine Stable.app 或 wine、wine64 執行檔。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine Stable.app または wine、wine64 の実行ファイルを選んでください。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите Wine Stable.app или исполняемый файл wine либо wine64."
+          }
+        }
+      }
+    },
+    "Choose a game folder, XP3, startup.tjs or a Windows x86/x64 EXE." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请选择游戏文件夹、XP3、startup.tjs 或 Windows x86/x64 EXE。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請選擇遊戲資料夾、XP3、startup.tjs 或 Windows x86/x64 EXE。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ゲームフォルダ、XP3、startup.tjs または Windows x86/x64 EXE を選んでください。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите папку игры, XP3, startup.tjs или EXE для Windows x86/x64."
+          }
+        }
+      }
+    },
+    "Windows game exited unexpectedly. See the Windows log in Settings." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows 游戏意外退出，请在设置中查看 Windows 日志。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows 遊戲意外結束，請在設定中查看 Windows 記錄。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows ゲームが異常終了しました。設定で Windows ログを確認してください。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Игра Windows неожиданно завершилась. Откройте журнал Windows в настройках."
+          }
+        }
+      }
+    },
+    "Choose Wine" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择 Wine"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇 Wine"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine を選択"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать Wine"
+          }
+        }
+      }
+    },
+    "Windows Runtime" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows 运行环境"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows 執行環境"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows 実行環境"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Среда Windows"
+          }
+        }
+      }
+    },
+    "Windows Locale" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows 区域设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows 地區設定"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows ロケール"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Язык Windows"
+          }
+        }
+      }
+    },
+    "Open Windows Drive" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 Windows 磁盘"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟 Windows 磁碟"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows ドライブを開く"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть диск Windows"
+          }
+        }
+      }
+    },
+    "Install Wine separately to play Windows games." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请单独安装 Wine 以运行 Windows 游戏。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請另外安裝 Wine 以執行 Windows 遊戲。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windows ゲームには Wine を別途インストールしてください。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для запуска игр Windows установите Wine отдельно."
+          }
+        }
+      }
+    },
+    "Choose a folder with startup.tjs, XP3 or one EXE. For Windows games, select a trusted EXE and use Wine." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择包含 startup.tjs、XP3 或单个 EXE 的文件夹。要用 Wine 运行 Windows 游戏，请选择可信的游戏 EXE。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選擇包含 startup.tjs、XP3 或單一 EXE 的資料夾。若要用 Wine 執行 Windows 遊戲，請選擇可信的遊戲 EXE。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "startup.tjs、XP3 または単一の EXE を含むフォルダを選びます。Windows ゲームには信頼できる EXE と Wine を使います。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите папку с startup.tjs, XP3 или одним EXE. Для игр Windows выберите проверенный EXE и используйте Wine."
+          }
+        }
+      }
+    },
+    "Choose a folder containing KiriKiri or Windows games." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请选择包含吉里吉里或 Windows 游戏的文件夹。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請選擇包含吉里吉里或 Windows 遊戲的資料夾。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "吉里吉里または Windows ゲームのフォルダを選んでください。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите папку с играми KiriKiri или Windows."
           }
         }
       }

@@ -52,7 +52,8 @@ actor GameSaveBackups {
             .appendingPathComponent(gameID.uuidString, isDirectory: true)
     }
 
-    static func validateFolder(_ folder: URL, storageDirectory: URL, gameFolder: URL? = nil) throws -> URL {
+    static func validateFolder(_ folder: URL, storageDirectory: URL, gameFolder: URL? = nil,
+                               gameID: UUID? = nil) throws -> URL {
         guard folder.isFileURL else { throw GameSaveBackupFailure.invalidFolder }
         let selection = folder.standardizedFileURL
         let values = try? selection.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey, .isVolumeKey])
@@ -62,8 +63,16 @@ actor GameSaveBackups {
         let resolved = selection.resolvingSymlinksInPath()
         let storage = storageDirectory.standardizedFileURL.resolvingSymlinksInPath()
         let game = gameFolder?.standardizedFileURL.resolvingSymlinksInPath()
+        // Only dedicated folders below the current game's Windows user profile can live in app storage.
+        let profileSave = gameID.map { id in
+            let users = storage.appendingPathComponent("Windows/\(id.uuidString)/drive_c/users")
+            let suffix = resolved.pathComponents.dropFirst(users.pathComponents.count)
+            return contains(users, resolved) && suffix.count >= 3 &&
+                ["appdata", "documents", "saved games"].contains(suffix.dropFirst().first?.lowercased() ?? "") &&
+                !["local", "locallow", "roaming"].contains(suffix.last?.lowercased() ?? "")
+        } ?? false
         guard values?.isVolume != true, !isCommonFolder(resolved),
-              !contains(resolved, storage), !contains(storage, resolved),
+              !contains(resolved, storage), (!contains(storage, resolved) || profileSave),
               game.map({ !contains(resolved, $0) }) ?? true else {
             throw GameSaveBackupFailure.protectedFolder
         }
@@ -125,7 +134,7 @@ actor GameSaveBackups {
     }
 
     private func checked(_ folder: URL) throws -> URL {
-        try Self.validateFolder(folder, storageDirectory: storageDirectory, gameFolder: gameFolder)
+        try Self.validateFolder(folder, storageDirectory: storageDirectory, gameFolder: gameFolder, gameID: gameID)
     }
 
     private static func contains(_ parent: URL, _ child: URL) -> Bool {
