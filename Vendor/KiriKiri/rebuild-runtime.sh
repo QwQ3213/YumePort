@@ -44,6 +44,8 @@ mkdir -p "$VCPKG_DOWNLOADS"
 for architecture in arm64 x86_64; do
     build_dir="$work_dir/$architecture"
     cmake -S "$work_dir/source" -B "$build_dir" -G Ninja \
+        "-DCMAKE_C_FLAGS=-ffile-prefix-map=$work_dir=/build/krkr" \
+        "-DCMAKE_CXX_FLAGS=-ffile-prefix-map=$work_dir=/build/krkr" \
         -DMACOS=ON -DCMAKE_OSX_ARCHITECTURES="$architecture" \
         -DCMAKE_OSX_DEPLOYMENT_TARGET=14.0 -DCMAKE_BUILD_TYPE=Release -DUSE_RENDER_VK=OFF
     cmake --build "$build_dir" --parallel
