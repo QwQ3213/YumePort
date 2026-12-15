@@ -2,6 +2,7 @@ import AppKit
 import SwiftUI
 
 struct SettingsScreen: View {
+    @Binding var accent: LibraryAccent
     @Binding var language: AppLanguage
     @Binding var appearance: AppAppearance
     let library: GameLibrary
@@ -23,6 +24,10 @@ struct SettingsScreen: View {
                     GridRow {
                         Text("Appearance")
                         appearanceRow
+                    }
+                    GridRow {
+                        Text("Accent Color")
+                        accentRow
                     }
                     if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String {
                         GridRow {
@@ -145,6 +150,37 @@ struct SettingsScreen: View {
         .accessibilityIdentifier("application-language")
     }
 
+    private var accentRow: some View {
+        HStack(spacing: 6) {
+            ForEach(LibraryAccent.allCases, id: \.self) { option in
+                Button {
+                    accent = option
+                } label: {
+                    Circle()
+                        .fill(option.fill)
+                        .frame(width: 20, height: 20)
+                        .overlay {
+                            if accent == option {
+                                Image(systemName: "checkmark")
+                                    .font(.system(size: 10, weight: .bold))
+                                    .foregroundStyle(.white)
+                            }
+                        }
+                        .padding(3)
+                        .overlay { Circle().strokeBorder(accent == option ? option.ink : .clear, lineWidth: 1.5) }
+                        .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(option.title))
+                .accessibilityAddTraits(accent == option ? .isSelected : [])
+                .help(Text(option.title))
+            }
+            Text(accent.title)
+                .foregroundStyle(.secondary)
+                .padding(.leading, 4)
+        }
+    }
+
     private var appearanceRow: some View {
         Picker("Appearance", selection: $appearance) {
             ForEach(AppAppearance.allCases) { option in
@@ -163,7 +199,7 @@ struct SettingsScreen: View {
             Label {
                 Text(title)
             } icon: {
-                Image(systemName: icon).foregroundStyle(YumePalette.accent)
+                Image(systemName: icon).foregroundStyle(accent.ink)
             }
                 .font(.headline)
                 .foregroundStyle(YumePalette.paper)

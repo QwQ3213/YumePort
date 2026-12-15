@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct YumePortApp: App {
+    @AppStorage("libraryAccent") private var accent = LibraryAccent.blue
     @State private var library = GameLibrary()
     @AppStorage(AppLanguage.preferenceKey) private var language = AppLanguage.system
     @AppStorage("appearance") private var appearance = AppAppearance.system
@@ -10,7 +11,8 @@ struct YumePortApp: App {
         Window("YumePort", id: "library") {
             YumePortWindow(library: library)
                 .frame(minWidth: 760, minHeight: 490)
-                .tint(YumePalette.accent)
+                .environment(\.libraryAccent, accent)
+                .tint(accent.fill)
                 .environment(\.locale, language.locale)
                 .onChange(of: appearance, initial: true) { appearance.apply() }
                 .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in
@@ -23,8 +25,9 @@ struct YumePortApp: App {
         .defaultPosition(.center)
 
         Settings {
-            SettingsScreen(language: $language, appearance: $appearance, library: library)
-                .tint(YumePalette.accent)
+            SettingsScreen(accent: $accent, language: $language, appearance: $appearance, library: library)
+                .environment(\.libraryAccent, accent)
+                .tint(accent.fill)
                 .environment(\.locale, language.locale)
                 .onChange(of: appearance, initial: true) { appearance.apply() }
         }

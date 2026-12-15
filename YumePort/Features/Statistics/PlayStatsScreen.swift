@@ -2,6 +2,7 @@ import Charts
 import SwiftUI
 
 struct PlayStatsScreen: View {
+    @Environment(\.libraryAccent) private var accent
     let library: GameLibrary
 
     @Environment(\.calendar) private var calendar
@@ -30,7 +31,7 @@ struct PlayStatsScreen: View {
                             x: .value(Text("Date"), day.date, unit: .day),
                             y: .value(Text(units.label), day.seconds / units.seconds)
                         )
-                        .foregroundStyle(YumePalette.accent.gradient)
+                        .foregroundStyle(accent.ink.gradient)
                     }
                     .chartYAxisLabel { Text(units.label) }
                     .frame(height: 145)

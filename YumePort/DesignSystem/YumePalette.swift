@@ -11,16 +11,13 @@ enum YumePalette {
                                    dark: NSColor(srgbRed: 0.68, green: 0.70, blue: 0.74, alpha: 1))
     static let ambient = adaptive(light: NSColor(srgbRed: 0.72, green: 0.79, blue: 0.96, alpha: 1),
                                  dark: NSColor(srgbRed: 0.12, green: 0.17, blue: 0.27, alpha: 1))
-    static let accent = adaptive(light: NSColor(srgbRed: 0.02, green: 0.40, blue: 0.73, alpha: 1),
-                                 dark: NSColor(srgbRed: 0.33, green: 0.71, blue: 1, alpha: 1))
-    static let action = Color(red: 0.025, green: 0.405, blue: 0.735)
     static let margin: CGFloat = 24
     static let toolbarControlHeight: CGFloat = 32
 
     static let controlGlass = GlassSurface.Style(specular: 0.72, shadow: 0, solidFill: surface)
     static let panelGlass = GlassSurface.Style(specular: 0.57, shadow: 0.13, solidFill: surface)
 
-    private static func adaptive(light: NSColor, dark: NSColor) -> Color {
+    fileprivate static func adaptive(light: NSColor, dark: NSColor) -> Color {
         Color(nsColor: NSColor(name: nil) { appearance in
             appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? dark : light
         })
@@ -35,5 +32,53 @@ enum YumePalette {
         case "HarborLantern": Color(red: 0.86, green: 0.71, blue: 0.97)
         default: paper
         }
+    }
+}
+
+enum LibraryAccent: String, CaseIterable {
+    case blue, asagi, wisteria, roseClay, tokiwa, amber
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .blue: "Blue"
+        case .asagi: "Asagi"
+        case .wisteria: "Wisteria"
+        case .roseClay: "Rose Clay"
+        case .tokiwa: "Tokiwa"
+        case .amber: "Amber"
+        }
+    }
+
+    private var rgb: UInt32 {
+        switch self {
+        case .blue: 0x0071E5
+        case .asagi: 0x00818F
+        case .wisteria: 0x855DBE
+        case .roseClay: 0xB85457
+        case .tokiwa: 0x13863C
+        case .amber: 0xA75E12
+        }
+    }
+
+    var fill: Color { Color(nsColor: base) }
+    var ink: Color {
+        YumePalette.adaptive(light: base.blended(withFraction: 0.20, of: .black) ?? base,
+                             dark: base.blended(withFraction: 0.46, of: .white) ?? base)
+    }
+
+    private var base: NSColor {
+        NSColor(srgbRed: CGFloat(rgb >> 16) / 255, green: CGFloat((rgb >> 8) & 255) / 255,
+                blue: CGFloat(rgb & 255) / 255, alpha: 1)
+    }
+}
+
+private struct LibraryAccentKey: EnvironmentKey {
+    static let defaultValue = LibraryAccent.blue
+}
+
+extension EnvironmentValues {
+    var libraryAccent: LibraryAccent {
+        get { self[LibraryAccentKey.self] }
+        set { self[LibraryAccentKey.self] = newValue }
     }
 }

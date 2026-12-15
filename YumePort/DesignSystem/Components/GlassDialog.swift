@@ -16,6 +16,7 @@ struct GlassDialog<Content: View>: View {
 }
 
 struct GlassDialogTitle: View {
+    @Environment(\.libraryAccent) private var accent
     let title: LocalizedStringKey
     let icon: String
 
@@ -23,7 +24,7 @@ struct GlassDialogTitle: View {
         Label {
             Text(title)
         } icon: {
-            Image(systemName: icon).foregroundStyle(YumePalette.accent)
+            Image(systemName: icon).foregroundStyle(accent.ink)
         }
             .font(.system(size: 17, weight: .semibold))
             .foregroundStyle(YumePalette.paper)

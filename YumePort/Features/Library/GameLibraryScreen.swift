@@ -7,6 +7,7 @@ enum LibraryLayout: String, CaseIterable {
 }
 
 struct GameLibraryScreen: View {
+    @Environment(\.libraryAccent) private var accent
     let games: [Game]
     let selected: Game
     let query: String
@@ -87,10 +88,10 @@ struct GameLibraryScreen: View {
             Text(selected.isDemo ? "Sample Games" : "My Games")
             Text(games.count, format: .number)
                 .font(.caption.weight(.semibold).monospacedDigit())
-                .foregroundStyle(YumePalette.accent)
+                .foregroundStyle(accent.ink)
                 .padding(.horizontal, 7)
                 .padding(.vertical, 2)
-                .background(YumePalette.accent.opacity(0.11), in: Capsule())
+                .background(accent.ink.opacity(0.11), in: Capsule())
         }
             .font(.system(size: 16, weight: .semibold))
             .foregroundStyle(YumePalette.paper)
@@ -248,6 +249,7 @@ struct GameLibraryScreen: View {
 }
 
 private struct CoverTile: View {
+    @Environment(\.libraryAccent) private var accent
     let game: Game
     let query: String
     let selected: Bool
@@ -321,7 +323,7 @@ private struct CoverTile: View {
         .clipShape(shape)
         .overlay {
             shape.strokeBorder(
-                selected ? YumePalette.accent : Color.white.opacity(hovered ? 0.35 : 0.12),
+                selected ? accent.ink : Color.white.opacity(hovered ? 0.35 : 0.12),
                 lineWidth: selected ? 3 : 1
             )
             .allowsHitTesting(false)
