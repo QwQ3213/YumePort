@@ -1,0 +1,4 @@
+# Finder and per-user Xcode state
+.DS_Store
+xcuserdata/
+*.xcuserstate
