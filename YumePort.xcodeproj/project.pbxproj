@@ -180,7 +180,8 @@
 		A0010000000000000000001D /* Embed KRKR Runtime */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
-			files = ();
+			files = (
+			);
 			inputPaths = (
 				"$(SRCROOT)/Vendor/KiriKiri/KiriKiriRuntime.app",
 				"$(SRCROOT)/Vendor/KiriKiri/KiriKiriRuntime.app/Contents/Info.plist",
