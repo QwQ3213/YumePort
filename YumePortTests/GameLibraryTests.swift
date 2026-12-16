@@ -24,6 +24,47 @@ struct GameLibraryTests {
         #expect(throws: LibraryFailure.self) { try reopened.gameFolder(for: game) }
     }
 
+    @Test func removesOnlyTheSelectedLibraryEntryAndPreservesGameFiles() throws {
+        let fixture = try Fixture()
+        defer { fixture.remove() }
+        let startup = fixture.game.appendingPathComponent("startup.tjs")
+        let save = fixture.game.appendingPathComponent("save.dat")
+        let originalCover = fixture.game.appendingPathComponent("cover.png")
+        let secondArchive = fixture.game.appendingPathComponent("another.xp3")
+        let saveData = Data("original save".utf8)
+        try saveData.write(to: save)
+        try fixture.writeCover(to: originalCover)
+        try Data().write(to: secondArchive)
+
+        let library = GameLibrary(storage: fixture.storage)
+        let removed = try library.add(location: fixture.game)
+        let retained = try library.add(location: secondArchive)
+        try library.setCover(originalCover, for: removed)
+        let copiedPath = try #require(library.document.games.first?.customCoverPath)
+        var document = library.document
+        document.record(PlaySession(id: UUID(), gameID: removed.id, startedAt: Date(), seconds: 30))
+        document.record(PlaySession(id: UUID(), gameID: retained.id, startedAt: Date(), seconds: 15))
+        try fixture.storage.save(document)
+
+        let reopened = GameLibrary(storage: fixture.storage)
+        try reopened.removeFromLibrary(removed)
+        try reopened.removeFromLibrary(removed)
+        let updated = GameLibrary(storage: fixture.storage)
+        #expect(updated.games == [retained])
+        #expect(updated.document.sessions.map(\.gameID) == [removed.id, retained.id])
+        #expect(FileManager.default.fileExists(atPath: copiedPath))
+        #expect(FileManager.default.fileExists(atPath: startup.path))
+        #expect(FileManager.default.fileExists(atPath: originalCover.path))
+        #expect(try Data(contentsOf: save) == saveData)
+        let reimported = try updated.add(location: fixture.game)
+        #expect(reimported.id == removed.id)
+        #expect(updated.secondsPlayed(for: reimported) == 30)
+
+        try updated.removeFromLibrary(reimported)
+        try updated.removeFromLibrary(retained)
+        #expect(GameLibrary(storage: fixture.storage).games == Game.demos)
+    }
+
     @Test func addsAndReplacesACoverForAnExistingGame() throws {
         let fixture = try Fixture()
         defer { fixture.remove() }
@@ -100,6 +141,7 @@ struct GameLibraryTests {
         let game = try library.add(location: fixture.game)
         try library.setRuntime(tool)
         try library.play(game)
+        #expect(throws: LibraryFailure.gameAlreadyRunning) { try library.removeFromLibrary(game) }
         #expect(library.activeSession?.gameID == game.id)
         #expect(throws: LibraryFailure.self) { try library.play(game) }
         library.checkpointPlaytime()
